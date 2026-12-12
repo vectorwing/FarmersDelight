@@ -54,9 +54,11 @@ public class DataMaps extends DataMapProvider
 			// 30% chance
 			.add(item(ModItems.TREE_BARK.get()), new Compostable(0.3F), false)
 			.add(item(ModItems.STRAW.get()), new Compostable(0.3F), false)
-			.add(item(ModItems.CABBAGE_SEEDS.get()), new Compostable(0.3F), false)
-			.add(item(ModItems.TOMATO_SEEDS.get()), new Compostable(0.3F), false)
-			.add(item(ModItems.RICE.get()), new Compostable(0.3F), false)
+			// Seeds are flagged as villager-compostable, like wheat and beetroot seeds, so farmers
+			// can compost their planting leftovers instead of standing at a composter doing nothing.
+			.add(item(ModItems.CABBAGE_SEEDS.get()), new Compostable(0.3F, true), false)
+			.add(item(ModItems.TOMATO_SEEDS.get()), new Compostable(0.3F, true), false)
+			.add(item(ModItems.RICE.get()), new Compostable(0.3F, true), false)
 			.add(item(ModItems.RICE_PANICLE.get()), new Compostable(0.3F), false)
 			.add(item(ModItems.SANDY_SHRUB.get()), new Compostable(0.3F), false)
 			// 50% chance

@@ -16,6 +16,7 @@
       "chance": 0.5
     },
     "farmersdelight:cabbage_seeds": {
+      "can_villager_compost": true,
       "chance": 0.3
     },
     "farmersdelight:cake_slice": {
@@ -55,6 +56,7 @@
       "chance": 1.0
     },
     "farmersdelight:rice": {
+      "can_villager_compost": true,
       "chance": 0.3
     },
     "farmersdelight:rice_bale": {
@@ -88,6 +90,7 @@
       "chance": 0.65
     },
     "farmersdelight:tomato_seeds": {
+      "can_villager_compost": true,
       "chance": 0.3
     },
     "farmersdelight:tree_bark": {
