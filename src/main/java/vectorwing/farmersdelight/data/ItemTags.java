@@ -44,6 +44,8 @@ public class ItemTags extends ItemTagsProvider
 		tag(net.minecraft.tags.ItemTags.PIGLIN_LOVED).add(ModItems.GOLDEN_KNIFE.get());
 		tag(net.minecraft.tags.ItemTags.SIGNS).addTag(ModTags.Items.CANVAS_SIGNS);
 		tag(net.minecraft.tags.ItemTags.HANGING_SIGNS).addTag(ModTags.Items.HANGING_CANVAS_SIGNS);
+		tag(net.minecraft.tags.ItemTags.FENCES).add(ModItems.ROPE_FENCE.get());
+		tag(net.minecraft.tags.ItemTags.FENCE_GATES).add(ModItems.ROPE_FENCE_GATE.get());
 		tag(net.minecraft.tags.ItemTags.VILLAGER_PLANTABLE_SEEDS)
 			.add(ModItems.CABBAGE_SEEDS.get())
 			.add(ModItems.TOMATO_SEEDS.get())
