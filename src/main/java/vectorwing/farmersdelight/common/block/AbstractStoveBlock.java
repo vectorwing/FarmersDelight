@@ -41,6 +41,7 @@ import net.neoforged.neoforge.common.Tags;
 import vectorwing.farmersdelight.common.block.entity.AbstractStoveBlockEntity;
 import vectorwing.farmersdelight.common.registry.ModDamageTypes;
 import vectorwing.farmersdelight.common.tag.CommonTags;
+import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 import vectorwing.farmersdelight.common.utility.MathUtils;
 
@@ -192,6 +193,10 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 			ItemUtils.dropItems(level, pos, stoveEntity.getItems());
 		}
 		super.onRemove(state, level, pos, newState, isMoving);
+	}
+
+	public static boolean isLitStove(BlockState state) {
+		return state.is(ModTags.Blocks.STOVES) && state.hasProperty(LIT) && state.getValue(LIT);
 	}
 
 	/**

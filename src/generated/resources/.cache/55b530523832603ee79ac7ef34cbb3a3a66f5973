@@ -1,4 +1,4 @@
-// 1.21.1	2026-05-12T22:48:02.3817964	Tags for minecraft:block mod id farmersdelight
+// 1.21.1	2026-12-19T15:51:09.5454355	Tags for minecraft:block mod id farmersdelight
 38f828e4676e464f280ee9fcbbd1065fa89e4218 data/create/tags/block/brittle.json
 8481234a20c9d13f4da1a07b9651d1b99bbd0fad data/create/tags/block/fan_transparent.json
 89dff4a2813a4b6fe13cde6e775266a1d606a4aa data/create/tags/block/passive_boiler_heaters.json
@@ -30,6 +30,7 @@ d0812613832bbc602d7ff3274c81d5729e91c2ea data/farmersdelight/tags/block/mushroom
 98e3a919647e0011c07a101e42982f0e806f074b data/farmersdelight/tags/block/pies.json
 5e89bac3342aaba8808a09b1801224241b9fd48b data/farmersdelight/tags/block/planted_from_below.json
 9d9610c9406031bb23309314f1cf668eae51544f data/farmersdelight/tags/block/ropes.json
+89dff4a2813a4b6fe13cde6e775266a1d606a4aa data/farmersdelight/tags/block/stoves.json
 7fb4a165414cdcfd2ba7931bc908720e4eeb9d0f data/farmersdelight/tags/block/straw_blocks.json
 e4d28099b3557b120274c2ef7593e202019c4d65 data/farmersdelight/tags/block/terrain.json
 90c6f0a64d1a682335e4b5dca86a5c85073951a0 data/farmersdelight/tags/block/tray_heat_sources.json
