@@ -139,28 +139,25 @@ public class KnifeItem extends DiggerItem
 			if (replanted.isAir())
 				return;
 
-			ItemStack replantItem = player.isCreative() || level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(state);
-			if (!replantItem.isEmpty()) {
-				List<ItemStack> drops = Block.getDrops(state, sl, pos, be, player, held);
-				int[] countMap = new int[drops.size()];
-				for (int i = 0; i < drops.size(); i++) {
+			ItemStack replantItem = player.isCreative() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(state);
+			List<ItemStack> drops = Block.getDrops(state, sl, pos, be, player, held);
+			int[] countMap = new int[drops.size()];
+			for (int i = 0; i < drops.size() && !replantItem.isEmpty(); i++) {
 
-					ItemStack drop = drops.get(i);
-					if (replantItem.is(drop.getItem())) {
-						int taken = Math.min(replantItem.getCount(), drop.getCount());
-						replantItem.shrink(taken);
-						countMap[i] = taken;
-					}
+				ItemStack drop = drops.get(i);
+				if (replantItem.is(drop.getItem())) {
+					int taken = Math.min(replantItem.getCount(), drop.getCount());
+					replantItem.shrink(taken);
+					countMap[i] = taken;
+				}
+			}
 
-					if (replantItem.isEmpty()) {
-						for (int j = 0; j < countMap.length; j++) {
-							drop = drops.get(j);
-							drop.shrink(countMap[j]);
-							if (!drop.isEmpty())
-								Block.popResource(sl, pos, drop);
-						}
-						break;
-					}
+			if (replantItem.isEmpty()) {
+				for (int j = 0; j < countMap.length; j++) {
+					ItemStack drop = drops.get(j);
+					drop.shrink(countMap[j]);
+					if (!drop.isEmpty())
+						Block.popResource(sl, pos, drop);
 				}
 			}
 
