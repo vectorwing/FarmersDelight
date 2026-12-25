@@ -23,10 +23,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CakeBlock;
-import net.minecraft.world.level.block.CarvedPumpkinBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,7 +32,6 @@ import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import org.apache.commons.lang3.mutable.MutableBoolean;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.registry.ModSounds;
@@ -68,7 +64,7 @@ public class KnifeItem extends DiggerItem
 			return false;
 
 		if (!player.isSecondaryUseActive() && BlockUtils.isValidType(level, pos, state))
-			return !state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST) && BlockUtils.isHarvestable(level, pos, state);
+			return false;
 
 		return true;
 	}
@@ -138,26 +134,29 @@ public class KnifeItem extends DiggerItem
 			if (!(level instanceof ServerLevel sl))
 				return;
 
-			BlockState replanted = BlockUtils.getHarvestedCropState(level, pos, state);
+			BlockState replanted = BlockUtils.getReplantedState(level, pos, state);
 			if (replanted.isAir())
 				return;
 
-			ItemStack replantItem = BlockUtils.getReplantItem(state);
-			MutableBoolean canReplant = new MutableBoolean(player.isCreative() || replantItem.isEmpty());
+			ItemStack replantItem = player.isCreative() ? ItemStack.EMPTY : BlockUtils.getReplantItem(state);
 			if (!player.isCreative() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
-				Block.getDrops(state, sl, pos, be, player, held).forEach(stack -> {
-					if (!canReplant.getValue() && replantItem.is(stack.getItem())) {
-						stack.shrink(1);
-						canReplant.setValue(true);
+				Block.getDrops(state, sl, pos, be, player, held).forEach(drop -> {
+					if (!replantItem.isEmpty() && replantItem.is(drop.getItem())) {
+						int taken = Math.min(replantItem.getCount(), drop.getCount());
+						replantItem.shrink(taken);
+						drop.shrink(taken);
 					}
-					if (!stack.isEmpty())
-						Block.popResource(sl, pos, stack);
+					if (!drop.isEmpty())
+						Block.popResource(sl, pos, drop);
 				});
 			}
 
-			sl.setBlockAndUpdate(pos, (canReplant.getValue() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS))
-				&& replanted.canSurvive(sl, pos) ? replanted : state.getFluidState().createLegacyBlock());
+			boolean canReplant = (replantItem.isEmpty() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) && replanted.canSurvive(sl, pos);
+			sl.setBlockAndUpdate(pos, canReplant ? replanted : state.getFluidState().createLegacyBlock());
 			state.spawnAfterBreak(sl, pos, held, true);
+
+			if (!(state.getBlock() instanceof BaseFireBlock))
+				sl.levelEvent(2001, pos, Block.getId(state));
 
 			held.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
 			player.awardStat(Stats.ITEM_USED.get(held.getItem()));

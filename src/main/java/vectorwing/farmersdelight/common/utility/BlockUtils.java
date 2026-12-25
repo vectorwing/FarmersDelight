@@ -9,21 +9,32 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import vectorwing.farmersdelight.common.block.HangingTomatoBlock;
 import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
 import vectorwing.farmersdelight.common.mixin.accessor.CropBlockAccessor;
+import vectorwing.farmersdelight.common.registry.ModBlocks;
+import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class BlockUtils
 {
 	public static boolean isValidType(Level level, BlockPos pos, BlockState state) {
-		if (state.getBlock() instanceof CropBlock) {
-			return true;
-		}
 
-		if (state.is(BlockTags.CROPS)) {
-			return true;
-		}
+		if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST))
+			return false;
 
-		if (state.getCollisionShape(level, pos).isEmpty()) {
+		Block block = state.getBlock();
+		if (block instanceof CropBlock)
+			return true;
+		if (block instanceof SweetBerryBushBlock)
+			return true;
+		if (block instanceof CaveVines)
+			return true;
+		if (block instanceof MushroomBlock)
+			return isOnRichSoil(level, pos);
+		if (block instanceof MushroomColonyBlock)
+			return true;
+
+		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty))
 					continue;
@@ -39,14 +50,19 @@ public class BlockUtils
 	}
 
 	public static boolean isHarvestable(Level level, BlockPos pos, BlockState state) {
-		if (state.getBlock() instanceof CropBlock crop) {
-			return crop.isMaxAge(state);
-		}
 
+		Block block = state.getBlock();
+		if (block instanceof CropBlock crop)
+			return crop.isMaxAge(state);
 		// TODO: This seems like the perfect case for the datamap!
-		if (state.getBlock() instanceof SweetBerryBushBlock && state.getValue(SweetBerryBushBlock.AGE) > 1) {
-			return true;
-		}
+		if (block instanceof SweetBerryBushBlock)
+			return state.getValue(SweetBerryBushBlock.AGE) > 1;
+		if (block instanceof CaveVines)
+			return CaveVines.hasGlowBerries(state);
+		if (block instanceof MushroomBlock)
+			return false;
+		if (block instanceof MushroomColonyBlock colony)
+			return state.getValue(colony.getAgeProperty()) > 0;
 
 		if (state.is(BlockTags.CROPS) || state.getBlock() instanceof CocoaBlock) {
 			for (Property<?> property : state.getProperties()) {
@@ -66,7 +82,8 @@ public class BlockUtils
 		return false;
 	}
 
-	public static BlockState getHarvestedCropState(Level level, BlockPos pos, BlockState state) {
+	public static BlockState getReplantedState(Level level, BlockPos pos, BlockState state) {
+
 		Block block = state.getBlock();
 		if (block instanceof CropBlock crop) {
 			BlockState newState = crop.getStateForAge(0);
@@ -75,11 +92,15 @@ public class BlockUtils
 			IntegerProperty ageProperty = ((CropBlockAccessor) crop).fd$getAgeProperty();
 			return state.setValue(ageProperty, 0);
 		}
-		if (block instanceof SweetBerryBushBlock) {
+
+		if (block instanceof SweetBerryBushBlock)
 			return state.setValue(SweetBerryBushBlock.AGE, 1);
-		}
-		if (state.getCollisionShape(level, pos)
-			.isEmpty() || block instanceof CocoaBlock) {
+		if (block instanceof CaveVines)
+			return state.setValue(CaveVines.BERRIES, false);
+		if (block instanceof MushroomColonyBlock colony)
+			return state.setValue(colony.getAgeProperty(), 0);
+
+		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
@@ -90,20 +111,23 @@ public class BlockUtils
 			}
 		}
 
-		if (state.getFluidState()
-			.isEmpty())
+		if (state.getFluidState().isEmpty())
 			return Blocks.AIR.defaultBlockState();
-		return state.getFluidState()
-			.createLegacyBlock();
+		return state.getFluidState().createLegacyBlock();
 	}
 
 	public static ItemStack getReplantItem(BlockState state) {
 		Block block = state.getBlock();
-		if (block instanceof SweetBerryBushBlock || block instanceof CaveVines) {
+		if (block instanceof SweetBerryBushBlock || block instanceof CaveVines || block instanceof HangingTomatoBlock) {
 			return ItemStack.EMPTY;
 		} else if (block instanceof MushroomColonyBlock colony) {
-			return colony.mushroomType.value().getDefaultInstance();
+			return new ItemStack(colony.mushroomType.value(), 2);
 		}
 		return new ItemStack(block);
+	}
+
+	// Made this a util method because Create checks it too, thought it'd be nice if it can also use this one someday.
+	public static boolean isOnRichSoil(Level level, BlockPos pos) {
+		return level.getBlockState(pos.below()).is(ModBlocks.RICH_SOIL.get());
 	}
 }
