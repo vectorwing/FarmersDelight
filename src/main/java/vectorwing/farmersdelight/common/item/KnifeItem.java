@@ -154,8 +154,8 @@ public class KnifeItem extends DiggerItem
 
 					if (replantItem.isEmpty()) {
 						for (int j = 0; j < countMap.length; j++) {
-							drop = drops.get(i);
-							drops.get(j).shrink(countMap[j]);
+							drop = drops.get(j);
+							drop.shrink(countMap[j]);
 							if (!drop.isEmpty())
 								Block.popResource(sl, pos, drop);
 						}
