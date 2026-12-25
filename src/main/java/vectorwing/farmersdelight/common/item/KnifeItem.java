@@ -39,6 +39,7 @@ import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.BlockUtils;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
+import java.util.List;
 import java.util.Set;
 
 public class KnifeItem extends DiggerItem
@@ -138,20 +139,32 @@ public class KnifeItem extends DiggerItem
 			if (replanted.isAir())
 				return;
 
-			ItemStack replantItem = player.isCreative() ? ItemStack.EMPTY : BlockUtils.getReplantItem(state);
-			if (!player.isCreative() && level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) {
-				Block.getDrops(state, sl, pos, be, player, held).forEach(drop -> {
-					if (!replantItem.isEmpty() && replantItem.is(drop.getItem())) {
+			ItemStack replantItem = player.isCreative() || level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(state);
+			if (!replantItem.isEmpty()) {
+				List<ItemStack> drops = Block.getDrops(state, sl, pos, be, player, held);
+				int[] countMap = new int[drops.size()];
+				for (int i = 0; i < drops.size(); i++) {
+
+					ItemStack drop = drops.get(i);
+					if (replantItem.is(drop.getItem())) {
 						int taken = Math.min(replantItem.getCount(), drop.getCount());
 						replantItem.shrink(taken);
-						drop.shrink(taken);
+						countMap[i] = taken;
 					}
-					if (!drop.isEmpty())
-						Block.popResource(sl, pos, drop);
-				});
+
+					if (replantItem.isEmpty()) {
+						for (int j = 0; j < countMap.length; j++) {
+							drop = drops.get(i);
+							drops.get(j).shrink(countMap[j]);
+							if (!drop.isEmpty())
+								Block.popResource(sl, pos, drop);
+						}
+						break;
+					}
+				}
 			}
 
-			boolean canReplant = (replantItem.isEmpty() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS)) && replanted.canSurvive(sl, pos);
+			boolean canReplant = replantItem.isEmpty() && replanted.canSurvive(sl, pos);
 			sl.setBlockAndUpdate(pos, canReplant ? replanted : state.getFluidState().createLegacyBlock());
 			state.spawnAfterBreak(sl, pos, held, true);
 
