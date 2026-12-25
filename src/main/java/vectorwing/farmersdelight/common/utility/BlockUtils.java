@@ -2,17 +2,19 @@ package vectorwing.farmersdelight.common.utility;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
 import vectorwing.farmersdelight.common.mixin.accessor.CropBlockAccessor;
 
 public class BlockUtils
 {
-	public static boolean isValidCrop(Level level, BlockPos pos, BlockState state) {
+	public static boolean isValidType(Level level, BlockPos pos, BlockState state) {
 		if (state.getBlock() instanceof CropBlock) {
 			return true;
 		}
@@ -36,7 +38,7 @@ public class BlockUtils
 		return false;
 	}
 
-	public static boolean isCropMature(Level level, BlockPos pos, BlockState state) {
+	public static boolean isHarvestable(Level level, BlockPos pos, BlockState state) {
 		if (state.getBlock() instanceof CropBlock crop) {
 			return crop.isMaxAge(state);
 		}
@@ -93,5 +95,15 @@ public class BlockUtils
 			return Blocks.AIR.defaultBlockState();
 		return state.getFluidState()
 			.createLegacyBlock();
+	}
+
+	public static ItemStack getReplantItem(BlockState state) {
+		Block block = state.getBlock();
+		if (block instanceof SweetBerryBushBlock || block instanceof CaveVines) {
+			return ItemStack.EMPTY;
+		} else if (block instanceof MushroomColonyBlock colony) {
+			return colony.mushroomType.value().getDefaultInstance();
+		}
+		return new ItemStack(block);
 	}
 }
