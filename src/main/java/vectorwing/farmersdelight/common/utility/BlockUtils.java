@@ -11,16 +11,14 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
 import vectorwing.farmersdelight.common.block.HangingTomatoBlock;
 import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
+import vectorwing.farmersdelight.common.block.RiceBlock;
 import vectorwing.farmersdelight.common.mixin.accessor.CropBlockAccessor;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
-import vectorwing.farmersdelight.common.tag.ModTags;
+import vectorwing.farmersdelight.common.registry.ModDataMaps;
 
 public class BlockUtils
 {
 	public static boolean isValidType(Level level, BlockPos pos, BlockState state) {
-
-		if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST))
-			return false;
 
 		Block block = state.getBlock();
 		if (block instanceof CropBlock)
@@ -29,16 +27,18 @@ public class BlockUtils
 			return true;
 		if (block instanceof CaveVines)
 			return true;
-		if (block instanceof MushroomBlock)
+		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
 			return isOnRichSoil(level, pos);
 		if (block instanceof MushroomColonyBlock)
+			return true;
+		if (block instanceof RiceBlock)
 			return true;
 
 		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty))
 					continue;
-				if (!property.getName().equals(BlockStateProperties.AGE_1.getName()))
+				if (!property.getName().equals(agePropertyName()))
 					continue;
 				if (property.equals(BlockStateProperties.AGE_25) || property.equals(BlockStateProperties.AGE_15))
 					continue;
@@ -59,7 +59,7 @@ public class BlockUtils
 			return state.getValue(SweetBerryBushBlock.AGE) > 1;
 		if (block instanceof CaveVines)
 			return CaveVines.hasGlowBerries(state);
-		if (block instanceof MushroomBlock)
+		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
 			return false;
 		if (block instanceof MushroomColonyBlock colony)
 			return state.getValue(colony.getAgeProperty()) > 0;
@@ -68,7 +68,7 @@ public class BlockUtils
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
-				if (!property.getName().equals(BlockStateProperties.AGE_1.getName()))
+				if (!property.getName().equals(agePropertyName()))
 					continue;
 				int age = state.getValue(ageProperty);
 				if (state.getBlock() instanceof SweetBerryBushBlock && age <= 1)
@@ -104,8 +104,7 @@ public class BlockUtils
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
-				if (!property.getName()
-					.equals(BlockStateProperties.AGE_1.getName()))
+				if (!property.getName().equals(agePropertyName()))
 					continue;
 				return state.setValue(ageProperty, 0);
 			}
@@ -116,6 +115,7 @@ public class BlockUtils
 		return state.getFluidState().createLegacyBlock();
 	}
 
+	// Empty = nothing required, the stack returned here should get smaller when going through the drop list to fulfill the item requirement until it's emptied.
 	public static ItemStack getReplantItem(BlockState state) {
 		Block block = state.getBlock();
 		if (block instanceof SweetBerryBushBlock || block instanceof CaveVines || block instanceof HangingTomatoBlock) {
@@ -129,5 +129,9 @@ public class BlockUtils
 	// Made this a util method because Create checks it too, thought it'd be nice if it can also use this one someday.
 	public static boolean isOnRichSoil(Level level, BlockPos pos) {
 		return level.getBlockState(pos.below()).is(ModBlocks.RICH_SOIL.get());
+	}
+
+	public static String agePropertyName() {
+		return BlockStateProperties.AGE_1.getName();
 	}
 }
