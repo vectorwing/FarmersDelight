@@ -299,6 +299,7 @@ public class BlockTags extends BlockTagsProvider
 			.add(ModBlocks.BAMBOO_CABINET.get())
 			.add(ModBlocks.CRIMSON_CABINET.get())
 			.add(ModBlocks.WARPED_CABINET.get());
+		tag(ModTags.Blocks.STOVES).add(ModBlocks.STOVE.get());
 		tag(ModTags.Blocks.CABINETS).addTag(ModTags.Blocks.CABINETS_WOODEN);
 		tag(ModTags.Blocks.MUSHROOM_COLONIES)
 			.add(ModBlocks.BROWN_MUSHROOM_COLONY.get())
