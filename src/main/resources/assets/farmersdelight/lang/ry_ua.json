@@ -37,6 +37,7 @@
   "block.farmersdelight.rice_bale": "Бал ріжі",
   "block.farmersdelight.rice_bag": "Міх ріжі",
   "block.farmersdelight.straw_bale": "Бал соломы",
+
   "block.farmersdelight.canvas_sign": "Соломляна табличка",
   "block.farmersdelight.white_canvas_sign": "Біла соломляна табличка",
   "block.farmersdelight.orange_canvas_sign": "Оранджева соломляна табличка",
@@ -54,6 +55,7 @@
   "block.farmersdelight.green_canvas_sign": "Зелена соломляна табличка",
   "block.farmersdelight.red_canvas_sign": "Черлена соломляна табличка",
   "block.farmersdelight.black_canvas_sign": "Чорна соломляна табличка",
+
   "block.farmersdelight.canvas_wall_sign": "Соломляна настінна табличка",
   "block.farmersdelight.white_canvas_wall_sign": "Біла соломляна настінна табличка",
   "block.farmersdelight.orange_canvas_wall_sign": "Оранджева соломляна настінна табличка",
@@ -71,6 +73,7 @@
   "block.farmersdelight.green_canvas_wall_sign": "Зелена соломляна настінна табличка",
   "block.farmersdelight.red_canvas_wall_sign": "Черлена соломляна настінна табличка",
   "block.farmersdelight.black_canvas_wall_sign": "Чорна соломляна настінна табличка",
+
   "block.farmersdelight.hanging_canvas_sign": "Соломляна увіска",
   "block.farmersdelight.white_hanging_canvas_sign": "Біла соломляна увіска",
   "block.farmersdelight.orange_hanging_canvas_sign": "Оранджева соломляна увіска",
@@ -88,6 +91,7 @@
   "block.farmersdelight.green_hanging_canvas_sign": "Зелена соломляна увіска",
   "block.farmersdelight.red_hanging_canvas_sign": "Черлена соломляна увіска",
   "block.farmersdelight.black_hanging_canvas_sign": "Чорна соломляна увіска",
+
   "block.farmersdelight.wall_hanging_canvas_sign": "Настінна завісна соломляна увіска",
   "block.farmersdelight.white_wall_hanging_canvas_sign": "Біла настінна соломляна увіска",
   "block.farmersdelight.orange_wall_hanging_canvas_sign": "Оранджева настінна соломляна увіска",
@@ -105,6 +109,7 @@
   "block.farmersdelight.green_wall_hanging_canvas_sign": "Зелена настінна соломляна увіска",
   "block.farmersdelight.red_wall_hanging_canvas_sign": "Черлена настінна соломляна увіска",
   "block.farmersdelight.black_wall_hanging_canvas_sign": "Чорна настінна соломляна увіска",
+
   "block.farmersdelight.budding_tomatoes": "Цвітуча парадичкова надь",
   "block.farmersdelight.tomatoes": "Парадичкова надь",
   "block.farmersdelight.tomatoes_on_rope": "Пудязані парадичкы",
@@ -114,6 +119,7 @@
   "block.farmersdelight.rice_panicles": "Ріж",
   "block.farmersdelight.brown_mushroom_colony": "Колонія барнастых грибу",
   "block.farmersdelight.red_mushroom_colony": "Колонія черленых грибу",
+
   "block.farmersdelight.sandy_shrub": "Піщана травичка",
   "block.farmersdelight.wild_cabbages": "Дика капуста",
   "block.farmersdelight.wild_tomatoes": "Дика парадичка",
@@ -122,10 +128,12 @@
   "block.farmersdelight.wild_potatoes": "Дикый крумпиль",
   "block.farmersdelight.wild_beetroots": "Дикый бурак",
   "block.farmersdelight.wild_rice": "Дикый ріж",
+
   "block.farmersdelight.apple_pie": "Колач з яблыками",
   "block.farmersdelight.sweet_berry_cheesecake": "Cырник из ягодами",
   "block.farmersdelight.chocolate_pie": "Чоколадный колач",
   "block.farmersdelight.pumpkin_pie": "Дыняный колач",
+
   "item.farmersdelight.tomato": "Парадичка",
   "item.farmersdelight.cabbage": "Капуста",
   "item.farmersdelight.onion": "Цибуля",
@@ -134,9 +142,11 @@
   "item.farmersdelight.tomato_seeds": "Насїня парадичкы",
   "item.farmersdelight.rice_panicle": "Волота ріжу",
   "item.farmersdelight.rotten_tomato": "Погнила парадичка",
+
   "item.farmersdelight.straw": "Солома",
   "item.farmersdelight.canvas": "Соломляноє полотно",
   "item.farmersdelight.tree_bark": "Кора дерева",
+
   "item.farmersdelight.tomato_sauce": "Парадичкова пудлива",
   "item.farmersdelight.fried_egg": "Праженоє яйце",
   "item.farmersdelight.milk_bottle": "Склянка молока",
@@ -161,6 +171,7 @@
   "item.farmersdelight.cooked_mutton_chops": "Смаженый баранячый окрай",
   "item.farmersdelight.ham": "Шовдарь",
   "item.farmersdelight.smoked_ham": "Буженый шовдарь",
+
   "item.farmersdelight.pie_crust": "Кісто на колач",
   "item.farmersdelight.cake_slice": "Кус колача",
   "item.farmersdelight.apple_pie_slice": "Кус яблыкового колача",
@@ -172,13 +183,16 @@
   "item.farmersdelight.honey_cookie": "Медовоє печеня",
   "item.farmersdelight.melon_popsicle": "Морожено з грызачков",
   "item.farmersdelight.glow_berry_custard": "Коктел из світячых ягуд",
+
   "item.farmersdelight.earthworm": "Червак",
+
   "item.farmersdelight.flint_knife": "Креміньовый нуж",
   "item.farmersdelight.copper_knife": "Мідный нуж",
   "item.farmersdelight.iron_knife": "Жилїзный нуж",
   "item.farmersdelight.golden_knife": "Золотый нуж",
   "item.farmersdelight.diamond_knife": "Діямантовый нуж",
   "item.farmersdelight.netherite_knife": "Недерітовый нуж",
+
   "item.farmersdelight.barbecue_stick": "Шелиячино на ружнови",
   "item.farmersdelight.egg_sandwich": "Скыбка з яйцьом",
   "item.farmersdelight.chicken_sandwich": "Скыбка з курицьов",
@@ -192,6 +206,7 @@
   "item.farmersdelight.cod_roll": "Суші из вагрьов",
   "item.farmersdelight.kelp_roll": "Суші из ламінарійов",
   "item.farmersdelight.kelp_roll_slice": "Кус суші из ламінарійов",
+
   "item.farmersdelight.cooked_rice": "Варена ріжкаша",
   "item.farmersdelight.mixed_salad": "Салат",
   "item.farmersdelight.nether_salad": "Недерськый салат",
@@ -205,6 +220,7 @@
   "item.farmersdelight.noodle_soup": "Поливка з лашков",
   "item.farmersdelight.onion_soup": "Левеш из цибулі",
   "item.farmersdelight.bone_broth": "Дзяма з кусткы",
+
   "item.farmersdelight.bacon_and_eggs": "Яйця из солонинов",
   "item.farmersdelight.pasta_with_meatballs": "Лашка из лопточками",
   "item.farmersdelight.pasta_with_mutton_chop": "Лашка из баранячыми окраями",
@@ -215,6 +231,7 @@
   "item.farmersdelight.squid_ink_pasta": "Шпаґеті з тінтов",
   "item.farmersdelight.grilled_salmon": "Ґрілованый лосос",
   "item.farmersdelight.mushroom_rice": "Ріжкаша з грибами",
+
   "block.farmersdelight.roast_chicken_block": "Ґрілована куриця",
   "item.farmersdelight.roast_chicken": "Миска ґрілованої курицї",
   "block.farmersdelight.stuffed_pumpkin_block": "Наповняна дыня",
@@ -226,16 +243,22 @@
   "block.farmersdelight.gleaming_salad_block": "Блискачый салат",
   "item.farmersdelight.gleaming_salad": "Миска блискачого салату",
   "block.farmersdelight.rice_roll_medley_block": "Набор суші",
+
   "item.farmersdelight.dog_food": "Їсти псови",
   "item.farmersdelight.horse_feed": "Їсти коньом",
+
   "entity.farmersdelight.rotten_tomato": "Погнила парадичка",
+
   "effect.farmersdelight.nourishment": "Сытость",
   "effect.farmersdelight.nourishment.description": "Не фарадлуєте, кроме як кой ся треба реґенеровати",
   "effect.farmersdelight.comfort": "Благодать",
   "effect.farmersdelight.comfort.description": "Дає реґенерацію, не позираючи ци голодні сьте",
+
   "enchantment.farmersdelight.backstabbing": "Лукавость",
   "enchantment.farmersdelight.backstabbing.description": "Збульшує шкоду аж ударити ціль иззаду.",
+
   "itemGroup.farmersdelight": "Ґаздувські Горазды",
+
   "container.farmersdelight.recipe_book.cookable": "Доступноє на варіня",
   "container.farmersdelight.cooking_pot": "Горниць",
   "container.farmersdelight.cooking_pot.served_on": "Подає ся на %s",
@@ -243,6 +266,7 @@
   "container.farmersdelight.cooking_pot.heated": "Нагрітоє",
   "container.farmersdelight.basket": "Шанцлик",
   "container.farmersdelight.cabinet": "Креденц",
+
   "tooltip.farmersdelight.cooking_pot.empty": "Пустоє",
   "tooltip.farmersdelight.cooking_pot.single_serving": "Держит єдну порцію: ",
   "tooltip.farmersdelight.cooking_pot.many_servings": "Держит %s порцію:",
@@ -254,8 +278,10 @@
   "tooltip.farmersdelight.placeable": "Мож покласти",
   "tooltip.farmersdelight.placeable_sneaking": "Мож покласти кидь присїсти",
   "tooltip.farmersdelight.debug_item": "Предмет на полажованя — сесе не бавка",
+
   "advancements.farmersdelight.root.title": "Ґаздувські Горазды",
   "advancements.farmersdelight.root.description": "Чекат вас світ смакованя!",
+
   "advancements.farmersdelight.craft_knife.title": "Вадась! Збирай!",
   "advancements.farmersdelight.craft_knife.description": "Змайструйте нуж, обы добывати бульше з ростиня тай звірьох",
   "advancements.farmersdelight.harvest_straw.title": "Держу ся за соломинку",
@@ -270,6 +296,7 @@
   "advancements.farmersdelight.use_cutting_board.description": "Маючи в руках серсаму, выхоснуйте дощку на різаня обы посїчи предмет",
   "advancements.farmersdelight.obtain_netherite_knife.title": "Аж не бируєш трывати жарі...",
   "advancements.farmersdelight.obtain_netherite_knife.description": "Выхоснуйте цїлый недерітовый злиток обы улїпшити нуж! Авадь гет из кухни!",
+
   "advancements.farmersdelight.get_fd_seed.title": "Дикотина в руках",
   "advancements.farmersdelight.get_fd_seed.description": "Чотыри нові филї зеленины типирь можете найти по світови у всякых кліматах. Но, авадь даґде у ладї...",
   "advancements.farmersdelight.plant_rice.title": "Замачай корінцї",
@@ -282,6 +309,7 @@
   "advancements.farmersdelight.get_mushroom_colony.description": "Зожніт достиглу колонію грибув ножицями. Обы сяку выростити та треба вам родючу зимлю...",
   "advancements.farmersdelight.plant_all_crops.title": "Всьо ся мінят",
   "advancements.farmersdelight.plant_all_crops.description": "Култівуйте кажду зеленину тай овоч што йих мож найти!",
+
   "advancements.farmersdelight.place_campfire.title": "Розклали сьме огне",
   "advancements.farmersdelight.place_campfire.description": "Покладьте ватру обы си спечи дашто заїсти",
   "advancements.farmersdelight.use_skillet.title": "Мобілна кухня",
@@ -296,6 +324,7 @@
   "advancements.farmersdelight.place_feast.description": "Подакотроє їдїня такоє великоє, ож мож го покласти на стул а подїлити ся з цімборами!",
   "advancements.farmersdelight.master_chef.title": "Сокачкы наварили",
   "advancements.farmersdelight.master_chef.description": "Покушайте каждого їдїня што є!",
+
   "subtitles.farmersdelight.block.cooking_pot.boil": "Горниць кыпит",
   "subtitles.farmersdelight.block.cutting_board.place_item": "Предмет покладено на дощку",
   "subtitles.farmersdelight.block.cutting_board.remove_item": "Предмет взято з дощкы",
@@ -313,6 +342,7 @@
   "subtitles.farmersdelight.block.food.slice": "Їдїня нарізаноє",
   "subtitles.farmersdelight.entity.rotten_tomato.throw": "Гнила парадичка политїла",
   "subtitles.farmersdelight.entity.rotten_tomato.hit": "Гнила парадичка ся роздрисла",
+
   "block.farmersdelight.feast.use_container": "Треба вам %s обы сесе їсти",
   "block.farmersdelight.rice.invalid_placement": "Сесе ростиня не выживе поза водов.",
   "block.farmersdelight.cutting_board.invalid_item": "Сесе ачий не мож посїчи...",
@@ -322,8 +352,10 @@
   "block.farmersdelight.skillet.underwater": "Не мож печи у водї...",
   "item.farmersdelight.skillet.how_to_cook": "Покладьте інґредієнты в другу руку!",
   "item.farmersdelight.skillet.underwater": "Не мож печи пуд водов...",
+
   "death.attack.farmersdelight.stove": "%1$s парадно ся спік",
   "death.attack.farmersdelight.stove.player": "Сокач %2$s завер ґріловати %1$s",
+
   "jei.farmersdelight.cooking": "Варіня",
   "jei.farmersdelight.cutting": "Дощка на різаня",
   "jei.farmersdelight.chance": "%1$s%% шанса",
@@ -331,6 +363,7 @@
   "jei.farmersdelight.decomposition.light": "Ускорено сонцьом",
   "jei.farmersdelight.decomposition.fluid": "Ускорено водов поблизь",
   "jei.farmersdelight.decomposition.accelerators": "Ускорено дукладеным актіватором (никайте дале)",
+
   "jei.farmersdelight.info.dough": "Може ся замісити у кісто из помочов відра воды. Не переживайте, вода ся у відрі щи убстане!",
   "jei.farmersdelight.info.straw": "Тверда солома з котрої мож дашто змайстровати. Мож ї дустати аж різати ножом траву тай травлянистоє ростиня.",
   "jei.farmersdelight.info.knife": "Легка зброя ближнього боя, шіковна и ніжна. Мож нив жати солому из травы и дуставати додаточні штукы кой забиваєте звірьку.",
@@ -342,9 +375,11 @@
   "jei.farmersdelight.info.wild_potatoes": "Дикый крумпиль мож найти у май студеных шыротах, у смерековых хащах и у горах.",
   "jei.farmersdelight.info.wild_tomatoes": "Дику парадичку можете найти рости у сухых и жаркых шыротах, гикой пустыня авадь неродючі зимлї.",
   "jei.farmersdelight.info.wild_rice": "Дикый ріж можете найти у водї, у озерах, мочарях, у джунґлох.",
+
   "emi.category.farmersdelight.cooking": "Варіня",
   "emi.category.farmersdelight.cutting": "Дощка на різаня",
   "emi.category.farmersdelight.decomposition": "Гнитя",
+
   "tag.item.c.crops.cabbage": "Капуста",
   "tag.item.c.crops.grain": "Зерно",
   "tag.item.c.crops.onion": "Цибуля",
@@ -385,6 +420,7 @@
   "tag.item.c.storage_blocks.rice": "Блок на складованя ріжу",
   "tag.item.c.storage_blocks.rice_panicle": "Блок на складованя молотого ріжу",
   "tag.item.c.storage_blocks.straw": "Блок на складованя сіна",
+
   "tag.block.farmersdelight.cabinets": "Креденцы",
   "tag.block.farmersdelight.cabinets.wooden": "Деревляні креденцы",
   "tag.block.farmersdelight.campfire_signal_smoke": "Сіґналный дым з ватры",
@@ -404,6 +440,7 @@
   "tag.block.farmersdelight.tray_heat_sources": "Жерела тепла з пуддоном",
   "tag.block.farmersdelight.unaffected_by_rich_soil": "Не має хосна з родючої земли",
   "tag.block.farmersdelight.wild_crops": "Дикі културы",
+
   "tag.item.farmersdelight.cabinets": "Креденцы",
   "tag.item.farmersdelight.cabinets.wooden": "Деревляні креденцы",
   "tag.item.farmersdelight.canvas_signs": "Соломняні знакы",
@@ -421,11 +458,14 @@
   "tag.item.farmersdelight.sweets": "Солодкоє",
   "tag.item.farmersdelight.tools.knives": "Ножі",
   "tag.item.farmersdelight.wild_crops": "Дикоє ростиня",
+
   "farmersdelight.configuration.title": "Ґаздувські Горазды — штімованя",
+
   "farmersdelight.configuration.section.farmersdelight.client.toml": "Клієнтські штімованя",
   "farmersdelight.configuration.section.farmersdelight.client.toml.title": "Клієнтські штімованя",
   "farmersdelight.configuration.section.farmersdelight.common.toml": "Общі штімованя",
   "farmersdelight.configuration.section.farmersdelight.common.toml.title": "Общі штімованя",
+
   "farmersdelight.configuration.settings": "Штімованя бавкы",
   "farmersdelight.configuration.farming": "Землеробство",
   "farmersdelight.configuration.crafting": "Майстрованя",
@@ -434,6 +474,7 @@
   "farmersdelight.configuration.world": "Ґенерація світа",
   "farmersdelight.configuration.debug": "Штімованя дебаґінґа",
   "farmersdelight.configuration.debug.tooltip": "§Уважуйте:§r Сись розділ на задуманый на стандартный бавковый процес",
+
   "farmersdelight.configuration.enableFarmerFDTrades": "Спеціалні токмы у силянув ",
   "farmersdelight.configuration.enableFarmerFDTrades.tooltip": "Кой включено, силянины-фермеры уровня «Новачок»и «Мештер» будут мати шансу куповати културы из сього мода.",
   "farmersdelight.configuration.enableWanderingTraderFDTrades": "Спеціалні токмы у вандрувучого торговця",
@@ -442,18 +483,21 @@
   "farmersdelight.configuration.enableRopeReeling.tooltip": "Кой включено, та бавлячі будут годни изкрутити шпарґу, аж присісти и захосновати пусту руку.",
   "farmersdelight.configuration.canvasSignDarkBackgroundList": "Соломляні знакы из темнов позадинов",
   "farmersdelight.configuration.canvasSignDarkBackgroundList.tooltip": "Испис барв, котрі при хоснованьови гикой цвіт на позадину табличкы будут мовчано мати білый текст.\n\nФарбы:\n[\"white\", \"orange\", \"magenta\", \"light_blue\", \"yellow\", \"lime\", \"pink\", \"gray\", \"light_gray\", \"cyan\", \"purple\", \"blue\", \"brown\", \"green\", \"red\", \"black\"]",
+
   "farmersdelight.configuration.richSoilBoostChance": "Шанс пудсилиня уд родючої земли",
   "farmersdelight.configuration.richSoilBoostChance.tooltip": "Шанса (у процентах) того, ож родюча зимля даст ускоріня роста посаженуй зеленині. Покладіт 0.0 обы выключити гет.",
   "farmersdelight.configuration.enableTomatoVineClimbingTaggedRopes": "Парадичкова надь росте по шпарзі",
   "farmersdelight.configuration.enableTomatoVineClimbingTaggedRopes.tooltip": "Аж включено, парадичкы будут годни рости горі по хоть-якуй шпарзі из теґом farmersdelight:ropes. Аж выключено, та будут йти лишек на шпарґу из сього мода.\n\n§lУважуйте: исе перечинит исі блокы на блок, што вказаный  у  defaultTomatoVineRope.§r",
   "farmersdelight.configuration.defaultTomatoVineRope": "Штандарт шпарґы на парадичкову надь",
   "farmersdelight.configuration.defaultTomatoVineRope.tooltip": "Яку шпарґу лишати кой вырвете парадичку?",
+
   "farmersdelight.configuration.enableCookingPotRecipeBook": "Рецепты у горницьови",
   "farmersdelight.configuration.enableCookingPotRecipeBook.tooltip": "Аж включено, та горниць буде мати книгу рецепту у свому інтерфейсови, подобно до того як маєте у шпорі тай майстрованьови.",
   "farmersdelight.configuration.enableVanillaCropCrates": "Ванілні шанцликы для култур",
   "farmersdelight.configuration.enableVanillaCropCrates.tooltip": "Аж включено, шанцликы (3х3) на сохраніня ванілных култур станут доступні на майстрованя.",
   "farmersdelight.configuration.cuttingBoardFortuneBonus": "Бонус удачі дощкы на різаня",
   "farmersdelight.configuration.cuttingBoardFortuneBonus.tooltip": "How much (in decimal percentage) should each level of Fortune increase the odds of obtaining rare results on the Cutting Board? Set to 0.0 to disable.",
+
   "farmersdelight.configuration.enableVanillaSoupExtraEffects": "Vanilla Soup Extra Effects",
   "farmersdelight.configuration.enableVanillaSoupExtraEffects.tooltip": "If enabled, soups and stews from Minecraft will grant Nourishment when eaten, similar to meals from this mod.",
   "farmersdelight.configuration.enableRabbitStewBuff": "Rabbit Stew Buff",
@@ -462,18 +506,22 @@
   "farmersdelight.configuration.enablePumpkinPieSneakToPlace.tooltip": "If enabled, Pumpkin Pie will require the user to sneak to place it down as a block.",
   "farmersdelight.configuration.enableCuttingBoardDispenserBehavior": "Cutting Board Dispenser Behavior",
   "farmersdelight.configuration.enableCuttingBoardDispenserBehavior.tooltip": "If enabled, the Dispenser will be able to operate a Cutting Board in front of itself, using stored items as cutting tools.",
+
   "farmersdelight.configuration.enableStackableSoupItems": "Stackable Soup Items",
   "farmersdelight.configuration.enableStackableSoupItems.tooltip": "If enabled, any BowlFoodItem in the following list will become stackable to 16, much like Farmer's Delight's meals.",
   "farmersdelight.configuration.soupItemList": "Soup Items",
   "farmersdelight.configuration.soupItemList.tooltip": "List of targeted food items. They must extend the BowlFoodItem class in code to be affected. Defaults to vanilla soups and stews.",
+
   "farmersdelight.configuration.generateFDChestLoot": "Generate Mod Chest Loot",
   "farmersdelight.configuration.generateFDChestLoot.tooltip": "If enabled, new loot pools will be added to chest loot across the game, containing items from this mod (ropes, crops, tools etc).",
   "farmersdelight.configuration.generateVillageCompostHeaps": "Generate Village Compost Heaps",
   "farmersdelight.configuration.generateVillageCompostHeaps.tooltip": "If enabled, Compost Heaps (structures containing Organic Compost piles) will sometimes generate across Villages.",
   "farmersdelight.configuration.generateFDCropsOnVillageFarms": "Generate Mod Crops on Village Farms",
   "farmersdelight.configuration.generateFDCropsOnVillageFarms.tooltip": "If enabled, crops from Farmer's Delight will sometimes replace standard crops in village farm plots.",
+
   "farmersdelight.configuration.enableTomatoRopePermanence": "Tomato Rope Permanence",
   "farmersdelight.configuration.enableTomatoRopePermanence.tooltip": "Tomato crops hanging on rope will force-place a Rope block when broken. Due to technical limitations, this affects things such as commands, making them fail to 'setblock' this block on the first attempt.\n\nDisable this if this block is preventing you from editing a region in creative or with commands. For normal gameplay, I recommend leaving this enabled.",
+
   "farmersdelight.configuration.enableNourishmentHungerOverlay": "Nourishment Hunger Overlay",
   "farmersdelight.configuration.enableNourishmentHungerOverlay.tooltip": "If enabled, a gilded overlay will be shown over the food meter when the player has the Nourishment effect.",
   "farmersdelight.configuration.enableComfortHealthOverlay": "Comfort Health Overlay",

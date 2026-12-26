@@ -480,7 +480,7 @@
   "farmersdelight.configuration.enableRopeReeling": "Enrollado de cuerdas",
   "farmersdelight.configuration.enableRopeReeling.tooltip": "Si está activado, los jugadores podrán recoger la cuerda de abajo hacia arriba al usarla agachados con la mano vacía.",
   "farmersdelight.configuration.canvasSignDarkBackgroundList": "Fondo oscuro para letreros de lienzo",
-  "farmersdelight.configuration.canvasSignDarkBackgroundList.tooltip": "Una lista de tintes que, cuando se usan como color de fondo en un letrero de lienzo, mostrarán texto blanco por defecto al colocarse.\n\nTintes:\n[\"blanco\", \"naranja\", \"magenta\", \"azúl claro\", \"amarillo\", \"verde lima\", \"rosa\", \"gris\", \"gris claro\", \"cian\", \"morado\", \"azúl\", \"café\", \"verde\", \"rojo\", \"negro\"]",
+  "farmersdelight.configuration.canvasSignDarkBackgroundList.tooltip": "Una lista de tintes que, cuando se usan como color de fondo en un letrero de lienzo, mostrarán texto blanco por defecto al colocarse.\n\nTintes:\n[\"white\", \"orange\", \"magenta\", \"light_blue\", \"yellow\", \"lime\", \"pink\", \"gray\", \"light_gray\", \"cyan\", \"purple\", \"blue\", \"brown\", \"green\", \"red\", \"black\"]",
 
   "farmersdelight.configuration.richSoilBoostChance": "Probabilidad de ser potenciado por tierra enriquecida",
   "farmersdelight.configuration.richSoilBoostChance.tooltip": "La probabilidad (en porcentaje decimal) de que la tierrra enriquecida aplique un efecto de hueso molido a los cultivos plantados sobre ella. Establece 0.0 para desactivarlo.",

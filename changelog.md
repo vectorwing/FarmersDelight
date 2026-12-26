@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.5
+
+### Translations
+- Added:
+  - ry_ua (thanks, mykhailolyzhechko!);
+- Updated:
+  - de_de (thanks, Bricky33!);
+  - es_mx (thanks, cerealconjugo!);
+  - fr_fr (thanks, squeletoon27!);
+  - id_id (thanks, Kayyz1603!);
+  - tr_tr (thanks, aleimoon!);
+  - uk_ua (thanks, hikarosato);
+
 ## 1.3.4
 
 ### Fixes
