@@ -70,7 +70,7 @@ public class BlockUtils
 		if (block instanceof MushroomColonyBlock colony)
 			return state.getValue(colony.getAgeProperty()) > 0;
 
-		if (state.is(BlockTags.CROPS) || state.getBlock() instanceof CocoaBlock) {
+		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
