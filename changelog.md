@@ -2,6 +2,13 @@
 
 ## 1.3.5
 
+### Updates
+- Add information recipes to EMI, based on the existing JEI ones (thanks, Cassian!);
+- Canvas Rugs now display a correct block break overlay, instead of hiding it (thanks, JerryLu086!);
+
+### Fixes
+- Fixed Villagers not being able to compost seeds from this mod;
+
 ### Translations
 - Added:
   - ry_ua (thanks, mykhailolyzhechko!);
