@@ -2,32 +2,48 @@ package vectorwing.farmersdelight.common.utility;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.block.state.properties.Property;
+import vectorwing.farmersdelight.common.block.HangingTomatoBlock;
+import vectorwing.farmersdelight.common.block.MushroomColonyBlock;
+import vectorwing.farmersdelight.common.block.RiceBlock;
 import vectorwing.farmersdelight.common.mixin.accessor.CropBlockAccessor;
+import vectorwing.farmersdelight.common.registry.ModBlocks;
+import vectorwing.farmersdelight.common.registry.ModDataMaps;
 
 public class BlockUtils
 {
-	public static boolean isValidCrop(Level level, BlockPos pos, BlockState state) {
-		if (state.getBlock() instanceof CropBlock) {
-			return true;
-		}
+	/**
+	 * Checks if the target block is eligible to be brought to the harvesting event phase (i.e. potentially harvestable) and have the regular block breaking process denied fully.
+	 */
+	public static boolean isHarvestTarget(Level level, BlockPos pos, BlockState state) {
 
-		if (state.is(BlockTags.CROPS)) {
+		Block block = state.getBlock();
+		if (block instanceof CropBlock)
 			return true;
-		}
+		if (block instanceof SweetBerryBushBlock)
+			return true;
+		if (block instanceof CaveVines)
+			return true;
+		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
+			return isOnRichSoil(level, pos);
+		if (block instanceof MushroomColonyBlock)
+			return true;
+		if (block instanceof RiceBlock)
+			return true;
 
-		if (state.getCollisionShape(level, pos).isEmpty() && state.getBlock().defaultDestroyTime() == 0.0F) {
+		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty))
 					continue;
-				if (property.equals(BlockStateProperties.AGE_25) || property.equals(BlockStateProperties.AGE_15))
+				if (!property.getName().equals(agePropertyName()))
 					continue;
-				if (!property.getName().equals(BlockStateProperties.AGE_1.getName()))
+				if (property.equals(BlockStateProperties.AGE_25) || property.equals(BlockStateProperties.AGE_15))
 					continue;
 				return true;
 			}
@@ -36,21 +52,29 @@ public class BlockUtils
 		return false;
 	}
 
-	public static boolean isCropMature(Level level, BlockPos pos, BlockState state) {
-		if (state.getBlock() instanceof CropBlock crop) {
-			return crop.isMaxAge(state);
-		}
+	/**
+	 * Checks if the target block can be actually harvested, which should be mostly based on maturity (age, fruit status, etc.).
+	 */
+	public static boolean readyForHarvest(Level level, BlockPos pos, BlockState state) {
 
+		Block block = state.getBlock();
+		if (block instanceof CropBlock crop)
+			return crop.isMaxAge(state);
 		// TODO: This seems like the perfect case for the datamap!
-		if (state.getBlock() instanceof SweetBerryBushBlock && state.getValue(SweetBerryBushBlock.AGE) > 1) {
-			return true;
-		}
+		if (block instanceof SweetBerryBushBlock)
+			return state.getValue(SweetBerryBushBlock.AGE) > 1;
+		if (block instanceof CaveVines)
+			return CaveVines.hasGlowBerries(state);
+		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
+			return false;
+		if (block instanceof MushroomColonyBlock colony)
+			return state.getValue(colony.getAgeProperty()) > 0;
 
 		if (state.is(BlockTags.CROPS) || state.getBlock() instanceof CocoaBlock) {
 			for (Property<?> property : state.getProperties()) {
 				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
-				if (!property.getName().equals(BlockStateProperties.AGE_1.getName()))
+				if (!property.getName().equals(agePropertyName()))
 					continue;
 				int age = state.getValue(ageProperty);
 				if (state.getBlock() instanceof SweetBerryBushBlock && age <= 1)
@@ -64,7 +88,11 @@ public class BlockUtils
 		return false;
 	}
 
-	public static BlockState getHarvestedCropState(Level world, BlockPos pos, BlockState state) {
+	/**
+	 * Returns the replacement block state after getting harvested and replanted.
+	 */
+	public static BlockState getReplantedState(Level level, BlockPos pos, BlockState state) {
+
 		Block block = state.getBlock();
 		if (block instanceof CropBlock crop) {
 			BlockState newState = crop.getStateForAge(0);
@@ -73,25 +101,49 @@ public class BlockUtils
 			IntegerProperty ageProperty = ((CropBlockAccessor) crop).fd$getAgeProperty();
 			return state.setValue(ageProperty, 0);
 		}
-		if (block == Blocks.SWEET_BERRY_BUSH) {
-			return state.setValue(BlockStateProperties.AGE_3, 1);
-		}
-		if (state.getCollisionShape(world, pos)
-			.isEmpty() || block instanceof CocoaBlock) {
+
+		if (block instanceof SweetBerryBushBlock)
+			return state.setValue(SweetBerryBushBlock.AGE, 1);
+		if (block instanceof CaveVines)
+			return state.setValue(CaveVines.BERRIES, false);
+		if (block instanceof MushroomColonyBlock colony)
+			return state.setValue(colony.getAgeProperty(), 0);
+
+		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
 			for (Property<?> property : state.getProperties()) {
-				if (!(property instanceof IntegerProperty))
+				if (!(property instanceof IntegerProperty ageProperty))
 					continue;
-				if (!property.getName()
-					.equals(BlockStateProperties.AGE_1.getName()))
+				if (!property.getName().equals(agePropertyName()))
 					continue;
-				return state.setValue((IntegerProperty) property, 0);
+				return state.setValue(ageProperty, 0);
 			}
 		}
 
-		if (state.getFluidState()
-			.isEmpty())
+		if (state.getFluidState().isEmpty())
 			return Blocks.AIR.defaultBlockState();
-		return state.getFluidState()
-			.createLegacyBlock();
+		return state.getFluidState().createLegacyBlock();
+	}
+
+	/**
+	 * Gets the item stack required to replant. The replanting will only trigger when the requirement is fulfilled from the drop list and will then be subtracted from it.
+	 * @param state The replanted block state.
+	 * @return The required item stack.
+	 */
+	public static ItemStack getReplantItem(BlockState state) {
+		Block block = state.getBlock();
+		if (block instanceof SweetBerryBushBlock || block instanceof CaveVines || block instanceof HangingTomatoBlock) {
+			return ItemStack.EMPTY;
+		} else if (block instanceof MushroomColonyBlock colony) {
+			return new ItemStack(colony.mushroomType.value(), 2);
+		}
+		return new ItemStack(block);
+	}
+
+	public static boolean isOnRichSoil(Level level, BlockPos pos) {
+		return level.getBlockState(pos.below()).is(ModBlocks.RICH_SOIL.get());
+	}
+
+	public static String agePropertyName() {
+		return BlockStateProperties.AGE_1.getName();
 	}
 }

@@ -3,9 +3,11 @@ package vectorwing.farmersdelight.common.item;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -19,11 +21,10 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CakeBlock;
-import net.minecraft.world.level.block.CarvedPumpkinBlock;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -38,6 +39,7 @@ import vectorwing.farmersdelight.common.tag.ModTags;
 import vectorwing.farmersdelight.common.utility.BlockUtils;
 import vectorwing.farmersdelight.common.utility.ItemUtils;
 
+import java.util.List;
 import java.util.Set;
 
 public class KnifeItem extends DiggerItem
@@ -59,17 +61,24 @@ public class KnifeItem extends DiggerItem
 
 	@Override
 	public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
-		if (player.isCreative()) return false;
+		if (player.isCreative())
+			return false;
 
-		if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST)) return true;
-
-		if (!player.isSecondaryUseActive() && BlockUtils.isValidCrop(level, pos, state)) {
-			return BlockUtils.isCropMature(level, pos, state);
-		}
+		if (!player.isSecondaryUseActive() && BlockUtils.isHarvestTarget(level, pos, state))
+			return false;
 
 		return true;
 	}
 
+	@Override
+	public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miningEntity) {
+		if (!level.isClientSide && !state.is(BlockTags.FIRE)) {
+			stack.hurtAndBreak(1, miningEntity, EquipmentSlot.MAINHAND);
+		}
+		return true;
+	}
+
+	@Override
 	public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
 		stack.hurtAndBreak(1, attacker, EquipmentSlot.MAINHAND);
 	}
@@ -99,33 +108,67 @@ public class KnifeItem extends DiggerItem
 	public static class KnifeEvents
 	{
 		@SubscribeEvent
-		public static void onKnifeBreak(PlayerInteractEvent.LeftClickBlock event) {
+		public static void onKnifeAttack(PlayerInteractEvent.LeftClickBlock event) {
+
 			if (event.getAction() != PlayerInteractEvent.LeftClickBlock.Action.START)
 				return;
 
-			if (!(event.getItemStack().getItem() instanceof KnifeItem)) {
+			ItemStack held = event.getItemStack();
+			if (!(held.getItem() instanceof KnifeItem))
 				return;
-			}
 
+			Player player = event.getEntity();
+			if (player.isShiftKeyDown())
+				return;
 
 			Level level = event.getLevel();
 			BlockPos pos = event.getPos();
 			BlockState state = level.getBlockState(pos);
+			BlockEntity be = level.getBlockEntity(pos);
 
-			if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST)) {
+			if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST))
 				return;
-			}
 
-			if (!BlockUtils.isCropMature(level, pos, state)) {
+			if (!BlockUtils.readyForHarvest(level, pos, state))
 				return;
+
+			if (!(level instanceof ServerLevel sl))
+				return;
+
+			BlockState replanted = BlockUtils.getReplantedState(level, pos, state);
+			if (replanted.isAir())
+				return;
+
+			ItemStack replantItem = player.isCreative() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(replanted);
+			List<ItemStack> drops = Block.getDrops(state, sl, pos, be, player, held);
+			int[] countMap = new int[drops.size()];
+			for (int i = 0; i < drops.size() && !replantItem.isEmpty(); i++) {
+				ItemStack drop = drops.get(i);
+				if (replantItem.is(drop.getItem())) {
+					int taken = Math.min(replantItem.getCount(), drop.getCount());
+					replantItem.shrink(taken);
+					countMap[i] = taken;
+				}
 			}
 
-			if (!level.isClientSide) {
-				level.destroyBlock(pos, true, event.getEntity());
+			if (replantItem.isEmpty()) {
+				for (int j = 0; j < countMap.length; j++) {
+					ItemStack drop = drops.get(j);
+					drop.shrink(countMap[j]);
+					if (!drop.isEmpty())
+						Block.popResource(sl, pos, drop);
+				}
 			}
 
-			BlockState cutCrop = BlockUtils.getHarvestedCropState(level, pos, state);
-			level.setBlockAndUpdate(pos, cutCrop.canSurvive(level, pos) ? cutCrop : Blocks.AIR.defaultBlockState());
+			boolean canReplant = replantItem.isEmpty() && replanted.canSurvive(sl, pos);
+			sl.setBlockAndUpdate(pos, canReplant ? replanted : state.getFluidState().createLegacyBlock());
+			state.spawnAfterBreak(sl, pos, held, true);
+
+			if (!(state.getBlock() instanceof BaseFireBlock))
+				sl.levelEvent(2001, pos, Block.getId(state));
+
+			held.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+			player.awardStat(Stats.ITEM_USED.get(held.getItem()));
 		}
 
 		@SubscribeEvent
