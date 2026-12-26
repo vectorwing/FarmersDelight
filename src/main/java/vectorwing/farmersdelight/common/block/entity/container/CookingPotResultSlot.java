@@ -44,6 +44,14 @@ public class CookingPotResultSlot extends SlotItemHandler
 	}
 
 	@Override
+	public void onQuickCraft(ItemStack oldStack, ItemStack newStack) {
+		int i = newStack.getCount() - oldStack.getCount();
+		if (i > 0) {
+			this.onQuickCraft(newStack, i);
+		}
+	}
+
+	@Override
 	protected void onQuickCraft(ItemStack stack, int amount) {
 		this.removeCount += amount;
 		this.checkTakeAchievements(stack);
@@ -51,7 +59,9 @@ public class CookingPotResultSlot extends SlotItemHandler
 
 	@Override
 	protected void checkTakeAchievements(ItemStack stack) {
-		stack.onCraftedBy(this.player.level(), this.player, this.removeCount);
+		if (this.removeCount > 0) {
+			stack.onCraftedBy(this.player.level(), this.player, this.removeCount);
+		}
 
 		if (!this.player.level().isClientSide) {
 			cookingPot.awardUsedRecipes(this.player, cookingPot.getDroppableInventory());

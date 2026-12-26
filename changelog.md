@@ -9,6 +9,7 @@
 
 ### Fixes
 - Fixed Villagers not being able to compost seeds from this mod;
+- Fixed Cooking Pot not counting craft statistics when serving meals from the output slot;
 
 ### Translations
 - Added:
