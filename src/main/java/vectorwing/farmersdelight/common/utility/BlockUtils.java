@@ -18,7 +18,10 @@ import vectorwing.farmersdelight.common.registry.ModDataMaps;
 
 public class BlockUtils
 {
-	public static boolean isValidType(Level level, BlockPos pos, BlockState state) {
+	/**
+	 * Checks if the target block is eligible to be brought to the harvesting event phase (i.e. potentially harvestable) and have the regular block breaking process denied fully.
+	 */
+	public static boolean isHarvestTarget(Level level, BlockPos pos, BlockState state) {
 
 		Block block = state.getBlock();
 		if (block instanceof CropBlock)
@@ -49,7 +52,10 @@ public class BlockUtils
 		return false;
 	}
 
-	public static boolean isHarvestable(Level level, BlockPos pos, BlockState state) {
+	/**
+	 * Checks if the target block can be actually harvested, which should be mostly based on maturity (age, fruit status, etc.).
+	 */
+	public static boolean readyForHarvest(Level level, BlockPos pos, BlockState state) {
 
 		Block block = state.getBlock();
 		if (block instanceof CropBlock crop)
@@ -82,6 +88,9 @@ public class BlockUtils
 		return false;
 	}
 
+	/**
+	 * Returns the replacement block state after getting harvested and replanted.
+	 */
 	public static BlockState getReplantedState(Level level, BlockPos pos, BlockState state) {
 
 		Block block = state.getBlock();
@@ -115,7 +124,11 @@ public class BlockUtils
 		return state.getFluidState().createLegacyBlock();
 	}
 
-	// Empty = nothing required, the stack returned here should get smaller when going through the drop list to fulfill the item requirement until it's emptied.
+	/**
+	 * Gets the item stack required to replant. The replanting will only trigger when the requirement is fulfilled from the drop list and will then be subtracted from it.
+	 * @param state The replanted block state.
+	 * @return The required item stack.
+	 */
 	public static ItemStack getReplantItem(BlockState state) {
 		Block block = state.getBlock();
 		if (block instanceof SweetBerryBushBlock || block instanceof CaveVines || block instanceof HangingTomatoBlock) {
@@ -126,7 +139,6 @@ public class BlockUtils
 		return new ItemStack(block);
 	}
 
-	// Made this a util method because Create checks it too, thought it'd be nice if it can also use this one someday.
 	public static boolean isOnRichSoil(Level level, BlockPos pos) {
 		return level.getBlockState(pos.below()).is(ModBlocks.RICH_SOIL.get());
 	}

@@ -64,7 +64,7 @@ public class KnifeItem extends DiggerItem
 		if (player.isCreative())
 			return false;
 
-		if (!player.isSecondaryUseActive() && BlockUtils.isValidType(level, pos, state))
+		if (!player.isSecondaryUseActive() && BlockUtils.isHarvestTarget(level, pos, state))
 			return false;
 
 		return true;
@@ -129,7 +129,7 @@ public class KnifeItem extends DiggerItem
 			if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST))
 				return;
 
-			if (!BlockUtils.isHarvestable(level, pos, state))
+			if (!BlockUtils.readyForHarvest(level, pos, state))
 				return;
 
 			if (!(level instanceof ServerLevel sl))
@@ -139,11 +139,10 @@ public class KnifeItem extends DiggerItem
 			if (replanted.isAir())
 				return;
 
-			ItemStack replantItem = player.isCreative() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(state);
+			ItemStack replantItem = player.isCreative() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(replanted);
 			List<ItemStack> drops = Block.getDrops(state, sl, pos, be, player, held);
 			int[] countMap = new int[drops.size()];
 			for (int i = 0; i < drops.size() && !replantItem.isEmpty(); i++) {
-
 				ItemStack drop = drops.get(i);
 				if (replantItem.is(drop.getItem())) {
 					int taken = Math.min(replantItem.getCount(), drop.getCount());
