@@ -49,6 +49,9 @@ public class ItemTags extends ItemTagsProvider
 			.add(ModItems.TOMATO_SEEDS.get())
 			.add(ModItems.ONION.get());
 
+		tag(net.minecraft.tags.ItemTags.FENCES).add(ModItems.ROPE_FENCE.get());
+		tag(net.minecraft.tags.ItemTags.FENCE_GATES).add(ModItems.ROPE_FENCE_GATE.get());
+
 		tag(net.minecraft.tags.ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
 		tag(net.minecraft.tags.ItemTags.WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
 		tag(net.minecraft.tags.ItemTags.SHARP_WEAPON_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
