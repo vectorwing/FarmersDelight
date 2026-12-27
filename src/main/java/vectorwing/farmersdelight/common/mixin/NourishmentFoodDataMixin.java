@@ -1,8 +1,14 @@
 package vectorwing.farmersdelight.common.mixin;
 
+import com.llamalad7.mixinextras.expression.Definition;
+import com.llamalad7.mixinextras.expression.Expression;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -23,10 +29,9 @@ public abstract class NourishmentFoodDataMixin implements FoodDataExtension {
 	@Unique private float fd$forcedExhaustionLevel;
 
 	@Inject(method = "tick", at = @At("HEAD"))
-	private void fd$resetExhaustionWhenNourished(Player player, CallbackInfo ci) {
+	private void fd$forceExhaustion(Player player, CallbackInfo ci) {
 		if (player.hasEffect(ModEffects.NOURISHMENT))
 			this.exhaustionLevel = this.fd$forcedExhaustionLevel;
-		this.fd$forcedExhaustionLevel = 0;
 	}
 
 	@ModifyArg(
@@ -35,24 +40,46 @@ public abstract class NourishmentFoodDataMixin implements FoodDataExtension {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/food/FoodData;addExhaustion(F)V"),
 		order = 5000) // Set to something very late due to only being used to save the values.
-	private float fd$keepForcedExhaustionValues(float exhaustion) {
+	private float fd$applyChangesToForced(float exhaustion) {
 		this.fd$addForcedExhaustion(exhaustion);
 		return exhaustion;
 	}
 
-	@Override
-	public void fd$addForcedExhaustion(float forcedExhaustion) {
-		this.fd$forcedExhaustionLevel = Math.min(this.fd$forcedExhaustionLevel + forcedExhaustion, 40.0F);
+	@Definition(
+		id = "difficulty",
+		local = @Local(
+			type = Difficulty.class))
+	@Definition(
+		id = "PEACEFUL",
+		field = "Lnet/minecraft/world/Difficulty;PEACEFUL:Lnet/minecraft/world/Difficulty;")
+	@Expression("difficulty != PEACEFUL")
+	@ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private boolean fd$hungerFreeHealWhenNourished(boolean original, Player player) {
+		return original && !player.hasEffect(ModEffects.NOURISHMENT);
 	}
 
-	@Override
-	public void fd$setForcedExhaustion(float forcedExhaustion) {
-		this.fd$forcedExhaustionLevel = forcedExhaustion;
+	@Definition(
+		id = "foodLevel",
+		field = "Lnet/minecraft/world/food/FoodData;foodLevel:I")
+	@Expression("this.foodLevel >= ?")
+	@ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
+	private boolean fd$ignoreFoodLevelWhenNourished(boolean original, Player player) {
+		return original || player.hasEffect(ModEffects.NOURISHMENT);
 	}
 
-	@Override
-	public float fd$getForcedExhaustion() {
-		return this.fd$forcedExhaustionLevel;
+	@Inject(
+		method = "tick",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/world/level/GameRules;RULE_NATURAL_REGENERATION:Lnet/minecraft/world/level/GameRules$Key;",
+			opcode = Opcodes.GETSTATIC))
+	private void fd$decreaseForced(Player player, CallbackInfo ci) {
+		if (player.hasEffect(ModEffects.NOURISHMENT)) {
+			if (this.fd$forcedExhaustionLevel > 4.0F)
+				this.fd$forcedExhaustionLevel -= 4.0F;
+		} else {
+			this.fd$forcedExhaustionLevel = 0;
+		}
 	}
 
 	@Inject(
@@ -68,5 +95,20 @@ public abstract class NourishmentFoodDataMixin implements FoodDataExtension {
 	@Inject(method = "addAdditionalSaveData", at = @At("HEAD"))
 	private void fd$addAdditional(CompoundTag tag, CallbackInfo ci) {
 		tag.putFloat("farmersdelight:forcedExhaustionLevel", this.fd$forcedExhaustionLevel);
+	}
+
+	@Override
+	public void fd$addForcedExhaustion(float forcedExhaustion) {
+		this.fd$forcedExhaustionLevel = Math.min(this.fd$forcedExhaustionLevel + forcedExhaustion, 40.0F);
+	}
+
+	@Override
+	public void fd$setForcedExhaustion(float forcedExhaustion) {
+		this.fd$forcedExhaustionLevel = forcedExhaustion;
+	}
+
+	@Override
+	public float fd$getForcedExhaustion() {
+		return this.fd$forcedExhaustionLevel;
 	}
 }

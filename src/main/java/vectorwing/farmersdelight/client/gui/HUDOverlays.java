@@ -27,7 +27,6 @@ import java.util.Random;
  * Credits to squeek502 (AppleSkin) for the implementation reference!
  * <a href="https://www.curseforge.com/minecraft/mc-mods/appleskin">...</a>
  */
-
 public class HUDOverlays
 {
 	public static int healthIconsOffset;
@@ -77,15 +76,10 @@ public class HUDOverlays
 
 		@Override
 		public void render(Minecraft minecraft, Player player, GuiGraphics guiGraphics, int left, int right, int top, int guiTicks) {
-			FoodData stats = player.getFoodData();
-
-			boolean isPlayerHealingWithSaturation =
-					player.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION)
-							&& player.isHurt()
-							&& stats.getSaturationLevel() > 0.0;
+			boolean isPlayerHealingWithSaturation = player.level().getGameRules().getBoolean(GameRules.RULE_NATURAL_REGENERATION) && player.isHurt();
 
 			if (player.getEffect(ModEffects.NOURISHMENT) != null) {
-				drawNourishmentOverlay(stats, minecraft, guiGraphics, right, top - foodIconsOffset, isPlayerHealingWithSaturation);
+				drawNourishmentOverlay(player.getFoodData(), minecraft, guiGraphics, right, top - foodIconsOffset, isPlayerHealingWithSaturation);
 			}
 		}
 
