@@ -63,7 +63,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		if (state.getValue(LIT)) {
 			if (heldStack.is(Tags.Items.BUCKETS_WATER)) {
 				level.playSound(player, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
-				markUpdated(player, level, pos);
+				updateBlock(player, level, pos);
 				level.setBlock(pos, state.setValue(LIT, false), 11);
 				if (!player.getAbilities().instabuild) player.setItemInHand(hand, heldStack.getCraftingRemainingItem());
 				return ItemInteractionResult.sidedSuccess(level.isClientSide());
@@ -79,14 +79,14 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 	public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
 		if (state.getValue(LIT)) {
 			if (itemAbility == ItemAbilities.SHOVEL_DOUSE) {
-				if (!simulate) markUpdated(context.getPlayer(), context.getLevel(), context.getClickedPos());
+				if (!simulate) updateBlock(context.getPlayer(), context.getLevel(), context.getClickedPos());
 				return state.setValue(LIT, false);
 			}
 		} else {
 			// The latter is made for TConstruct
 			// Ref: https://github.com/SlimeKnights/TinkersConstruct/blob/6a2caaf261b26f61807f86318ade6dd655f66251/src/main/java/slimeknights/tconstruct/tools/modules/interaction/PlaceFireModule.java#L62
 			if (itemAbility == ItemAbilities.FIRESTARTER_LIGHT || itemAbility == ItemAbility.get("light_campfire")) {
-				if (!simulate) markUpdated(context.getPlayer(), context.getLevel(), context.getClickedPos());
+				if (!simulate) updateBlock(context.getPlayer(), context.getLevel(), context.getClickedPos());
 				return state.setValue(LIT, true);
 			}
 		}
@@ -106,7 +106,7 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		return ItemInteractionResult.SUCCESS;
 	}
 
-	public void markUpdated(@Nullable Entity entity, LevelAccessor level, BlockPos pos) {
+	public void updateBlock(@Nullable Entity entity, LevelAccessor level, BlockPos pos) {
 		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
 			stoveEntity.markUpdated();
 		}

@@ -25,7 +25,7 @@ public abstract class ThrownPotionMixin extends ThrowableItemProjectile
 	private void fd$extinguishStove(BlockPos pos, CallbackInfo ci, @Local BlockState state) {
 		if (state.getBlock() instanceof AbstractStoveBlock stove && AbstractStoveBlock.isLitStove(state)) {
 			this.level().levelEvent(null, LevelEvent.SOUND_EXTINGUISH_FIRE, pos, 0);
-			stove.markUpdated(this.getOwner(), this.level(), pos);
+			stove.updateBlock(this.getOwner(), this.level(), pos);
 			this.level().setBlockAndUpdate(pos, state.setValue(AbstractStoveBlock.LIT, false));
 		}
 	}
