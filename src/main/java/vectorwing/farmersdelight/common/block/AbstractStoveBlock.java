@@ -62,10 +62,9 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 	public ItemInteractionResult useItemOn(ItemStack heldStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
 		if (state.getValue(LIT)) {
 			if (heldStack.is(Tags.Items.BUCKETS_WATER)) {
-				if (!level.isClientSide()) {
-					level.playSound(null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
-				}
-				extinguish(player, level, pos, state);
+				level.playSound(player, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
+				markUpdated(player, level, pos);
+				level.setBlock(pos, state.setValue(LIT, false), 11);
 				if (!player.getAbilities().instabuild) player.setItemInHand(hand, heldStack.getCraftingRemainingItem());
 				return ItemInteractionResult.sidedSuccess(level.isClientSide());
 			}
@@ -73,17 +72,21 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		return tryToPlaceFoodItem(heldStack, state, level, pos, player, hand, hit);
 	}
 
+	// Even though Neo seems to have partially done markUpdated when needed where this method is called,
+	// it'd still be a safer approach to do it here.
 	@Override
 	@Nullable
 	public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {
 		if (state.getValue(LIT)) {
 			if (itemAbility == ItemAbilities.SHOVEL_DOUSE) {
+				if (!simulate) markUpdated(context.getPlayer(), context.getLevel(), context.getClickedPos());
 				return state.setValue(LIT, false);
 			}
 		} else {
-			// Latter made for TConstruct
+			// The latter is made for TConstruct
 			// Ref: https://github.com/SlimeKnights/TinkersConstruct/blob/6a2caaf261b26f61807f86318ade6dd655f66251/src/main/java/slimeknights/tconstruct/tools/modules/interaction/PlaceFireModule.java#L62
 			if (itemAbility == ItemAbilities.FIRESTARTER_LIGHT || itemAbility == ItemAbility.get("light_campfire")) {
+				if (!simulate) markUpdated(context.getPlayer(), context.getLevel(), context.getClickedPos());
 				return state.setValue(LIT, true);
 			}
 		}
@@ -103,14 +106,10 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		return ItemInteractionResult.SUCCESS;
 	}
 
-	public void extinguish(@Nullable Entity entity, LevelAccessor level, BlockPos pos, BlockState state) {
+	public void markUpdated(@Nullable Entity entity, LevelAccessor level, BlockPos pos) {
 		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
-			stoveEntity.extinguish();
+			stoveEntity.markUpdated();
 		}
-		if (level.isClientSide()) return;
-
-		var newState = state.setValue(LIT, false);
-		level.setBlock(pos, newState, 11);
 		level.gameEvent(entity, GameEvent.BLOCK_CHANGE, pos);
 	}
 
