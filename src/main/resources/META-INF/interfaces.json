@@ -1,0 +1,5 @@
+{
+  "net/minecraft/world/food/FoodData": [
+    "vectorwing/farmersdelight/common/extension/FoodDataExtension"
+  ]
+}

@@ -9,7 +9,6 @@
   },
   "compatibilityLevel": "JAVA_21",
   "package": "vectorwing.farmersdelight.common.mixin",
-  "plugin": "vectorwing.farmersdelight.common.mixin.FarmersDelightMixinPlugin",
   "mixins": [
     "CampfireBaleMixin",
     "CuttingBoardDispenserMixin",
@@ -27,7 +26,6 @@
   ],
   "client": [
     "CanvasSignEditScreenMixin",
-    "HideBlockBreakProgressMixin",
-    "appleskin.AppleSkinNourishmentExhaustionMixin"
+    "HideBlockBreakProgressMixin"
   ]
 }

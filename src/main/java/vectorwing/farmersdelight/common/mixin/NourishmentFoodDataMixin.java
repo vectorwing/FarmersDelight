@@ -21,7 +21,8 @@ import vectorwing.farmersdelight.common.extension.FoodDataExtension;
 import vectorwing.farmersdelight.common.registry.ModEffects;
 
 @Mixin(FoodData.class)
-public abstract class NourishmentFoodDataMixin implements FoodDataExtension {
+public abstract class NourishmentFoodDataMixin implements FoodDataExtension
+{
 	@Shadow private float exhaustionLevel;
 	// So we force-reset the exhaustion like before and add this every time after if when the player has the effect.
 	// Saved in NBT because this only applies at the beninging of the tick,
@@ -108,7 +109,7 @@ public abstract class NourishmentFoodDataMixin implements FoodDataExtension {
 	}
 
 	@Override
-	public float fd$getForcedExhaustion() {
+	public float fd$getForcedExhaustionLevel() {
 		return this.fd$forcedExhaustionLevel;
 	}
 }

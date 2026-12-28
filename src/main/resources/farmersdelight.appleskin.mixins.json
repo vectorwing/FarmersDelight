@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "compatibilityLevel": "JAVA_21",
+  "package": "vectorwing.farmersdelight.integration.appleskin.mixin",
+  "client": [
+    "AppleSkinNourishmentExhaustionMixin"
+  ]
+}

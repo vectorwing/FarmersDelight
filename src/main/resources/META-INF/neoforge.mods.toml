@@ -13,13 +13,17 @@ logoBlur = false
 credits = "Chloe Dawn, Grimmauld, CDAGaming, TelepathicGrunt, XFactHD, GizmoThemoonPig, ConductiveFoam, simibubi, MerchantPug, Jozufozu, bagel, Silk, SkySom, Eutro, RaymondBlaze and many others!"
 authors = "${mod_authors}"
 description = "A cozy farming and cooking expansion for Minecraft!"
-enumExtensions="META-INF/enumextensions.json"
+enumExtensions = "META-INF/enumextensions.json"
 ## Catalogue mod compatibility
 itemIcon = "farmersdelight:stove"
 configBackground = "minecraft:textures/block/bricks.png"
 
 [[mixins]]
 config = "${mod_id}.mixins.json"
+
+[[mixins]]
+config = "${mod_id}.appleskin.mixins.json"
+requiredMods = ["appleskin"]
 
 [[dependencies.${mod_id}]]
     modId = "neoforge"

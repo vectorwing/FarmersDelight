@@ -38,7 +38,12 @@ base {
     archivesName = 'FarmersDelight'
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
 
 neoForge {
     version = project.neo_version
@@ -50,6 +55,8 @@ neoForge {
 
     // This line is optional. Access Transformers are automatically detected
     // accessTransformers = project.files('src/main/resources/META-INF/accesstransformer.cfg')
+
+    interfaceInjectionData.from "src/main/resources/META-INF/interfaces.json"
 
     runs {
         client {
