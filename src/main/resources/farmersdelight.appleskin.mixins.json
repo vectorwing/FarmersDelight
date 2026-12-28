@@ -11,5 +11,8 @@
   "package": "vectorwing.farmersdelight.integration.appleskin.mixin",
   "client": [
     "AppleSkinNourishmentExhaustionMixin"
+  ],
+  "mixins": [
+    "AppleSkinNourishmentCheckMixin"
   ]
 }

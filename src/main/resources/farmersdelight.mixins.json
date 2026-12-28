@@ -12,6 +12,7 @@
   "mixins": [
     "CampfireBaleMixin",
     "CuttingBoardDispenserMixin",
+    "EdibleItemNourishmentCheckMixin",
     "KeepRichSoilGiantTreeMixin",
     "KeepRichSoilTreeMixin",
     "KeepRichSoilUntrampledMixin",
