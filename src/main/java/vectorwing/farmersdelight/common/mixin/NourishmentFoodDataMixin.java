@@ -46,6 +46,16 @@ public abstract class NourishmentFoodDataMixin implements FoodDataExtension
 		return exhaustion;
 	}
 
+	@Inject(
+		method = "tick",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/world/food/FoodData;exhaustionLevel:F",
+			opcode = Opcodes.PUTFIELD))
+	private void fd$decreaseForced(Player player, CallbackInfo ci) {
+		this.fd$forcedExhaustionLevel = Math.max(0, fd$forcedExhaustionLevel - 4.0F);
+	}
+
 	@Definition(
 		id = "difficulty",
 		local = @Local(
@@ -66,21 +76,6 @@ public abstract class NourishmentFoodDataMixin implements FoodDataExtension
 	@ModifyExpressionValue(method = "tick", at = @At("MIXINEXTRAS:EXPRESSION"))
 	private boolean fd$ignoreFoodLevelWhenNourished(boolean original, Player player) {
 		return original || player.hasEffect(ModEffects.NOURISHMENT);
-	}
-
-	@Inject(
-		method = "tick",
-		at = @At(
-			value = "FIELD",
-			target = "Lnet/minecraft/world/level/GameRules;RULE_NATURAL_REGENERATION:Lnet/minecraft/world/level/GameRules$Key;",
-			opcode = Opcodes.GETSTATIC))
-	private void fd$decreaseForced(Player player, CallbackInfo ci) {
-		if (player.hasEffect(ModEffects.NOURISHMENT)) {
-			if (this.fd$forcedExhaustionLevel > 4.0F)
-				this.fd$forcedExhaustionLevel -= 4.0F;
-		} else {
-			this.fd$forcedExhaustionLevel = 0;
-		}
 	}
 
 	@Inject(

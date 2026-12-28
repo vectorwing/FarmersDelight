@@ -6,7 +6,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import vectorwing.farmersdelight.common.registry.ModEffects;
 import vectorwing.farmersdelight.integration.appleskin.network.ForcedExhaustionSyncPayload;
 
 import java.util.HashMap;
@@ -21,7 +20,7 @@ public class ForcedExhaustionSyncEvents
 
 	@SubscribeEvent
 	public void onLivingTickEvent(EntityTickEvent.Pre event) {
-		if (!(event.getEntity() instanceof ServerPlayer player) || !player.hasEffect(ModEffects.NOURISHMENT))
+		if (!(event.getEntity() instanceof ServerPlayer player))
 			return;
 
 		Float lastForcedExhaustionLevel = lastForcedExhaustionLevels.get(player.getUUID());
