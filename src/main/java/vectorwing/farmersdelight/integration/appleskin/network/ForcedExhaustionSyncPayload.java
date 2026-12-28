@@ -13,9 +13,9 @@ public record ForcedExhaustionSyncPayload(float forcedExhaustionLevel) implement
 	public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "forced_exhaustion_sync");
 	public static final Type<ForcedExhaustionSyncPayload> TYPE = new Type<>(ID);
 	public static final StreamCodec<RegistryFriendlyByteBuf, ForcedExhaustionSyncPayload> STREAM_CODEC = StreamCodec.composite(
-		ByteBufCodecs.FLOAT,
-		ForcedExhaustionSyncPayload::forcedExhaustionLevel,
-		ForcedExhaustionSyncPayload::new
+			ByteBufCodecs.FLOAT,
+			ForcedExhaustionSyncPayload::forcedExhaustionLevel,
+			ForcedExhaustionSyncPayload::new
 	);
 
 	@Override
@@ -24,10 +24,7 @@ public record ForcedExhaustionSyncPayload(float forcedExhaustionLevel) implement
 		return TYPE;
 	}
 
-	public static void handle(final ForcedExhaustionSyncPayload message, final IPayloadContext ctx)
-	{
-		ctx.enqueueWork(() -> {
-			ctx.player().getFoodData().fd$setForcedExhaustion(message.forcedExhaustionLevel());
-		});
+	public void handle(IPayloadContext context) {
+		context.player().getFoodData().fd$setForcedExhaustion(this.forcedExhaustionLevel);
 	}
 }
