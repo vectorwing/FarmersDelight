@@ -7,6 +7,7 @@ import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.LevelEvent;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.block.CuttingBoardBlock;
 import vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity;
@@ -35,8 +36,8 @@ public class CuttingBoardDispenseBehavior
 			return false;
 
 		boolean result = !cuttingBoard.isEmpty() && cuttingBoard.processStoredItemUsingTool(stack, null);
-		level.levelEvent(result ? 1000 : 1001, sourcePos, 0);
-		level.levelEvent(2000, sourcePos, facing.get3DDataValue());
+		level.levelEvent(result ? LevelEvent.SOUND_DISPENSER_DISPENSE : LevelEvent.SOUND_DISPENSER_FAIL, sourcePos, 0);
+		level.levelEvent(LevelEvent.PARTICLES_SHOOT_SMOKE, sourcePos, facing.get3DDataValue());
 
 		return true;
 	}
