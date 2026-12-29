@@ -371,7 +371,7 @@ public class ModItems
 				blockToItemMap.put(ModBlocks.TOMATO_CROP_ON_ROPE.get(), item);
 			}
 		}
-	});
+	}, ModBlocks.BUDDING_TOMATO_CROP, basicItem());
 	public static final Supplier<Item> ROTTEN_TOMATO = registerWithTab("rotten_tomato",
 		RottenTomatoItem::new, basicItem().stacksTo(16));
 

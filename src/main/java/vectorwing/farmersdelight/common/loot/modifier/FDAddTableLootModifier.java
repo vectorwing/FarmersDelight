@@ -26,8 +26,8 @@ public class FDAddTableLootModifier extends AddTableLootModifier
 
 	private final ResourceKey<LootTable> lootTable;
 
-	public FDAddTableLootModifier(LootItemCondition[] conditionsIn, ResourceKey<LootTable> lootTable) {
-		super(conditionsIn, lootTable);
+	public FDAddTableLootModifier(LootItemCondition[] conditionsIn, int priority, ResourceKey<LootTable> lootTable) {
+		super(conditionsIn, priority, lootTable);
 		this.lootTable = lootTable;
 	}
 

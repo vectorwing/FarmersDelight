@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jspecify.annotations.Nullable;
 import vectorwing.farmersdelight.FarmersDelight;
@@ -66,7 +67,7 @@ public class ModBlocks
 			.overrideLootTable(Optional.of(lootTableKey(basePath))));
 	}
 
-	private static Supplier<Block> regBlock(final String name, final Function<BlockBehaviour.Properties, Block> function, final BlockBehaviour.Properties properties) {
+	private static DeferredHolder<Block, Block> regBlock(final String name, final Function<BlockBehaviour.Properties, Block> function, final BlockBehaviour.Properties properties) {
 		properties.setId(ResourceKey.create(Registries.BLOCK, FarmersDelight.id(name)));
 		return BLOCKS.register(name, () -> function.apply(properties));
 	}
@@ -293,9 +294,9 @@ public class ModBlocks
 		OnionBlock::new, Block.Properties.ofFullCopy(Blocks.WHEAT));
 	public static final Supplier<Block> BUDDING_TOMATO_CROP = regBlock("budding_tomatoes",
 		BuddingTomatoBlock::new, Block.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
-	public static final Supplier<Block> TOMATO_CROP = regBlock("tomatoes",
+	public static final DeferredHolder<Block, Block> TOMATO_CROP = regBlock("tomatoes",
 		TomatoBlock::new, Block.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT));
-	public static final Supplier<Block> TOMATO_CROP_ON_ROPE = BLOCKS.registerBlock("tomatoes_on_rope",
+	public static final DeferredHolder<Block, Block> TOMATO_CROP_ON_ROPE = BLOCKS.registerBlock("tomatoes_on_rope",
 		HangingTomatoBlock::new, ()-> Block.Properties.ofFullCopy(TOMATO_CROP.get()).pushReaction(PushReaction.NORMAL));
 	public static final Supplier<Block> RICE_CROP = regBlock("rice",
 		RiceBlock::new, Block.Properties.ofFullCopy(Blocks.WHEAT).mapColor(MapColor.PLANT).strength(0.2F));

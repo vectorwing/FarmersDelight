@@ -2,7 +2,7 @@ package vectorwing.farmersdelight.integration;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import vectorwing.farmersdelight.common.registry.ModItems;
@@ -41,7 +41,7 @@ public record InfoRecipe(List<ItemStack> stacks, MutableComponent info) {
 		);
 	}
 
-	public ResourceLocation id() {
+	public Identifier id() {
 		return BuiltInRegistries.ITEM.getKey(stacks().getFirst().getItem()).withPrefix("/info/"); // e.g. 'farmersdelight:/info/ham';
 	}
 }
