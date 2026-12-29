@@ -217,4 +217,20 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 			}
 		};
 	}
+
+	/// Use {@link markUpdated} instead of these.
+
+	@Deprecated(forRemoval = true)
+	public void extinguish() {
+		if (this.level == null) return;
+		this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+		this.setChanged();
+	}
+
+	@Deprecated(forRemoval = true)
+	public void ignite() {
+		if (this.level == null) return;
+		this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+		this.setChanged();
+	}
 }
