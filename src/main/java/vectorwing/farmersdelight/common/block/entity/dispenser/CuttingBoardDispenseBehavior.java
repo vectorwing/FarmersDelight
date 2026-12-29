@@ -22,17 +22,16 @@ import javax.annotation.ParametersAreNonnullByDefault;
 public class CuttingBoardDispenseBehavior
 {
 	public static boolean dispense(BlockSource source, ItemStack stack) {
+		if (!Configuration.ENABLE_DISPENSER_TOOLS_CUTTING_BOARD.get())
+			return false;
 
 		Level level = source.level();
 		Direction facing = source.state().getValue(DispenserBlock.FACING);
 		BlockPos sourcePos = source.pos();
 		BlockPos pos = sourcePos.relative(facing);
 
-		if (!Configuration.ENABLE_DISPENSER_TOOLS_CUTTING_BOARD.get())
-			return false;
-
 		if (!(level.getBlockState(pos).getBlock() instanceof CuttingBoardBlock
-				  && level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity cuttingBoard))
+			&& level.getBlockEntity(pos) instanceof CuttingBoardBlockEntity cuttingBoard))
 			return false;
 
 		boolean result = !cuttingBoard.isEmpty() && cuttingBoard.processStoredItemUsingTool(stack, null);
