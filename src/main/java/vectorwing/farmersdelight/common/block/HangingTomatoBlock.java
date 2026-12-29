@@ -32,7 +32,6 @@ public class HangingTomatoBlock extends TomatoBlock
 
 	@Override
 	public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
-		this.playerWillDestroy(level, pos, state, player);
 		return placeRope(level, pos);
 	}
 
