@@ -246,7 +246,8 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 
 	/**
 	 * Use {@link updateBlock} in conjunction with {@link Level#setBlock} instead.
-	 * <p>Although generally, do an override of {@link getToolModifiedState} will be a better solution for compatibility.</p>
+	 * <p>
+	 * Although generally, do an override of {@link getToolModifiedState} will be a better solution for compatibility.
 	 */
 
 	@Deprecated(forRemoval = true)
