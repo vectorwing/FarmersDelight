@@ -10,6 +10,8 @@
 ### Fixes
 - Fixed Villagers not being able to compost seeds from this mod;
 - Fixed Cooking Pot not counting craft statistics when serving meals from the output slot;
+- Fix Wild Rice spawning in beaches (hopefully);
+- Fix Wild Tomatoes spawning in Mushroom Fields, and possibly other biomes they shouldn't be in;
 
 ### Translations
 - Added:

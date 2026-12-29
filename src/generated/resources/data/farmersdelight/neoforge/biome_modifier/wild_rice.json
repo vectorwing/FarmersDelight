@@ -1,7 +1,13 @@
 {
   "type": "farmersdelight:add_features_by_filter",
   "allowed_biomes": "#c:is_wet/overworld",
-  "denied_biomes": "#c:is_underground",
+  "denied_biomes": {
+    "type": "neoforge:or",
+    "values": [
+      "#c:is_underground",
+      "#c:is_beach"
+    ]
+  },
   "features": "farmersdelight:patch_wild_rice",
   "step": "vegetal_decoration"
 }
