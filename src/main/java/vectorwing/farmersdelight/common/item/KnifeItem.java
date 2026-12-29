@@ -24,7 +24,6 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -64,7 +63,8 @@ public class KnifeItem extends DiggerItem
 		if (player.isCreative())
 			return false;
 
-		if (!player.isSecondaryUseActive() && BlockUtils.isHarvestTarget(level, pos, state))
+		if (!player.isSecondaryUseActive() && BlockUtils.isHarvestTarget(level, pos, state)
+				&& !state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST))
 			return false;
 
 		return true;
@@ -124,7 +124,6 @@ public class KnifeItem extends DiggerItem
 			Level level = event.getLevel();
 			BlockPos pos = event.getPos();
 			BlockState state = level.getBlockState(pos);
-			BlockEntity be = level.getBlockEntity(pos);
 
 			if (state.is(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST))
 				return;
@@ -140,7 +139,7 @@ public class KnifeItem extends DiggerItem
 				return;
 
 			ItemStack replantItem = player.isCreative() || !level.getGameRules().getBoolean(GameRules.RULE_DOBLOCKDROPS) ? ItemStack.EMPTY : BlockUtils.getReplantItem(replanted);
-			List<ItemStack> drops = Block.getDrops(state, sl, pos, be, player, held);
+			List<ItemStack> drops = Block.getDrops(state, sl, pos, level.getBlockEntity(pos), player, held);
 			int[] countMap = new int[drops.size()];
 			for (int i = 0; i < drops.size() && !replantItem.isEmpty(); i++) {
 				ItemStack drop = drops.get(i);

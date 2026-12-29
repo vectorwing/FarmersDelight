@@ -23,6 +23,9 @@ public class BlockUtils
 	 */
 	public static boolean isHarvestTarget(Level level, BlockPos pos, BlockState state) {
 
+		if (preservedFromHarvest(level, pos, state))
+			return true;
+
 		Block block = state.getBlock();
 		if (block instanceof CropBlock)
 			return true;
@@ -30,11 +33,7 @@ public class BlockUtils
 			return true;
 		if (block instanceof CaveVines)
 			return true;
-		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
-			return isOnRichSoil(level, pos);
 		if (block instanceof MushroomColonyBlock)
-			return true;
-		if (block instanceof RiceBlock)
 			return true;
 
 		if (block instanceof CocoaBlock || state.is(BlockTags.CROPS)) {
@@ -57,6 +56,9 @@ public class BlockUtils
 	 */
 	public static boolean readyForHarvest(Level level, BlockPos pos, BlockState state) {
 
+		if (preservedFromHarvest(level, pos, state))
+			return false;
+
 		Block block = state.getBlock();
 		if (block instanceof CropBlock crop)
 			return crop.isMaxAge(state);
@@ -65,8 +67,6 @@ public class BlockUtils
 			return state.getValue(SweetBerryBushBlock.AGE) > 1;
 		if (block instanceof CaveVines)
 			return CaveVines.hasGlowBerries(state);
-		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
-			return false;
 		if (block instanceof MushroomColonyBlock colony)
 			return state.getValue(colony.getAgeProperty()) > 0;
 
@@ -84,6 +84,22 @@ public class BlockUtils
 				return true;
 			}
 		}
+
+		return false;
+	}
+
+	// Oh hey is this redundant? Just thought it'd be easier to read and make exceptions.
+	/**
+	 * Indicates the target block should not be broken in normal breaking process while also not able to be harvested.
+	 */
+	public static boolean preservedFromHarvest(Level level, BlockPos pos, BlockState state) {
+		Block block = state.getBlock();
+		if (block instanceof StemBlock || block instanceof AttachedStemBlock)
+			return true;
+		if (block.builtInRegistryHolder().getData(ModDataMaps.MUSHROOM_COLONIES) != null)
+			return true;
+		if (block instanceof RiceBlock)
+			return true;
 
 		return false;
 	}
