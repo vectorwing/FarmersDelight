@@ -213,7 +213,8 @@ public class TomatoBlock extends CropBlock
 		}
 
 		BlockPos topPos = pos;
-		if (!checkAndGrow(level, pos, state)) {
+		boolean originMature = !checkAndGrow(level, pos, state);
+		if (originMature) {
 			int offset = 1;
 			int toGrowBelow = distanceToBottom(level, pos);
 			int toGrowAbove = getMaxHeight() - toGrowBelow - 1;
@@ -243,7 +244,7 @@ public class TomatoBlock extends CropBlock
 			}
 		}
 
-		if (random.nextFloat() < 0.3F)
+		if ((originMature && topPos == pos) || random.nextFloat() < 0.3F)
 			climbRopeAbove(level, topPos);
 	}
 
