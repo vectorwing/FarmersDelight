@@ -76,16 +76,16 @@ public class TomatoBlock extends CropBlock
 		}
 	}
 
-	protected int getMaxHeight() {
+	public int getMaxHeight() {
 		return 3;
 	}
 
-	protected int distanceToBottom(LevelReader level, BlockPos pos) {
+	protected int distanceToEnd(BlockGetter level, BlockPos pos, Direction direction) {
 		int distance = 0;
-		MutableBlockPos mutable = pos.below().mutable();
+		MutableBlockPos mutable = pos.relative(direction).mutable();
 		while (level.getBlockState(mutable).getBlock() instanceof TomatoBlock) {
 			distance++;
-			mutable.move(Direction.DOWN, 1);
+			mutable.move(direction);
 		}
 		return distance;
 	}
@@ -103,7 +103,7 @@ public class TomatoBlock extends CropBlock
 
 	public void climbRopeAbove(Level level, BlockPos pos) {
 		BlockPos above = pos.above();
-		if (distanceToBottom(level, above) >= getMaxHeight())
+		if (distanceToEnd(level, above, Direction.DOWN) >= getMaxHeight())
 			return;
 
 		BlockState climbingState = getClimbingState(level.getBlockState(above));
@@ -139,7 +139,7 @@ public class TomatoBlock extends CropBlock
 		if (level.getRawBrightness(pos, 0) >= 9) {
 			int age = this.getAge(state);
 			if (age < this.getMaxAge()) {
-				float speed = 5;
+				float speed = 5.0F;
 				if (CommonHooks.canCropGrow(level, pos, state, random.nextInt((int) (25.0F / speed) + 1) == 0)) {
 					level.setBlock(pos, state.setValue(getAgeProperty(), age + 1), 2);
 					CommonHooks.fireCropGrowPost(level, pos, state);
@@ -186,10 +186,10 @@ public class TomatoBlock extends CropBlock
 
 	@Override
 	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-		int distance = distanceToBottom(level, pos);
-		if (distance >= getMaxHeight())
+		int bottomDistance = distanceToEnd(level, pos, Direction.DOWN);
+		if (bottomDistance >= getMaxHeight())
 			return false;
-		BlockPos bottom = pos.below(distance);
+		BlockPos bottom = pos.below(bottomDistance);
 		MutableBlockPos mutable = bottom.mutable();
 		for (int offset = 0; offset < getMaxHeight(); offset++) {
 			BlockState currentState = level.getBlockState(mutable);
@@ -206,26 +206,29 @@ public class TomatoBlock extends CropBlock
 
 	@Override
 	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
+
 		// TODO: Remove this conversion, as well as the ropelogged state, in future versions.
 		if (state.is(ModBlocks.TOMATO_CROP.get()) && state.getValue(ROPELOGGED)) {
 			level.setBlockAndUpdate(pos, ModBlocks.TOMATO_CROP_ON_ROPE.get().defaultBlockState().setValue(VINE_AGE, this.getAge(state)));
 			return;
 		}
 
-		BlockPos topPos = pos;
-		boolean originMature = !checkAndGrow(level, pos, state);
-		if (originMature) {
-			int offset = 1;
-			int toGrowBelow = distanceToBottom(level, pos);
-			int toGrowAbove = getMaxHeight() - toGrowBelow - 1;
+		int topDistance = distanceToEnd(level, pos, Direction.UP);
+		BlockPos topPos = pos.above(topDistance);
+		boolean topAlreadyMature = isMaxAge(level.getBlockState(topPos));
 
-			while (toGrowBelow > 0 || toGrowAbove > 0) {
+		if (!checkAndGrow(level, pos, state)) {
+
+			int offset = 1;
+			int toGrowAbove = topDistance;
+			int toGrowBelow = getMaxHeight() - toGrowAbove - 1;
+
+			while (toGrowAbove > 0 || toGrowBelow > 0) {
 
 				if (toGrowAbove > 0) {
 					BlockPos above = pos.above(offset);
 					BlockState stateAbove = level.getBlockState(above);
 					if (stateAbove.getBlock() instanceof TomatoBlock) {
-						topPos = above;
 						if (checkAndGrow(level, above, stateAbove)) break;
 					}
 					toGrowAbove--;
@@ -244,7 +247,7 @@ public class TomatoBlock extends CropBlock
 			}
 		}
 
-		if ((originMature && topPos == pos) || random.nextFloat() < 0.3F)
+		if (topAlreadyMature || random.nextFloat() < 0.3F)
 			climbRopeAbove(level, topPos);
 	}
 
