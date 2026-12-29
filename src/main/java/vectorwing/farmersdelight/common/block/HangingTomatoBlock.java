@@ -15,7 +15,6 @@ import net.minecraft.world.level.material.FluidState;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
-@SuppressWarnings("deprecation")
 public class HangingTomatoBlock extends TomatoBlock
 {
 	public HangingTomatoBlock(Properties properties) {
