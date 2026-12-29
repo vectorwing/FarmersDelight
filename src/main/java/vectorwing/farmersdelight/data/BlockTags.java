@@ -95,6 +95,7 @@ public class BlockTags extends BlockTagsProvider
 				Blocks.JACK_O_LANTERN,
 				Blocks.COBWEB,
 				Blocks.CAKE,
+				ModBlocks.RICE_CROP.get(),
 				ModBlocks.RICE_BAG.get(),
 				ModBlocks.SWEET_BERRIES_BAG.get(),
 				ModBlocks.GLOW_BERRIES_BAG.get(),
@@ -370,11 +371,6 @@ public class BlockTags extends BlockTagsProvider
 			.addTag(ModTags.Blocks.MUSHROOM_COLONIES)
 			.addTag(ModTags.Blocks.WILD_CROPS)
 			.addTag(net.minecraft.tags.BlockTags.TALL_FLOWERS);
-		tag(ModTags.Blocks.UNAFFECTED_BY_KNIFE_HARVEST)
-			.add(Blocks.MELON_STEM)
-			.add(Blocks.PUMPKIN_STEM)
-			.add(Blocks.ATTACHED_MELON_STEM)
-			.add(Blocks.ATTACHED_PUMPKIN_STEM);
 		tag(ModTags.Blocks.MUSHROOM_COLONY_GROWABLE_ON).add(ModBlocks.RICH_SOIL.get());
 		tag(ModTags.Blocks.DROPS_CAKE_SLICE).add(
 			Blocks.CANDLE_CAKE,
