@@ -17,9 +17,6 @@ import net.minecraft.world.level.material.FluidState;
 import vectorwing.farmersdelight.common.Configuration;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
 
-import java.util.Optional;
-
-@SuppressWarnings("deprecation")
 public class HangingTomatoBlock extends TomatoBlock
 {
 	public HangingTomatoBlock(Properties properties) {
@@ -35,8 +32,7 @@ public class HangingTomatoBlock extends TomatoBlock
 	}
 
 	@Override
-	public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, ItemStack toolStack, boolean willHarvest, FluidState fluid) {
-		this.playerWillDestroy(level, pos, state, player);
+	public boolean onDestroyedByPlayer(BlockState state, Level level, BlockPos pos, Player player, boolean willHarvest, FluidState fluid) {
 		return placeRope(level, pos);
 	}
 

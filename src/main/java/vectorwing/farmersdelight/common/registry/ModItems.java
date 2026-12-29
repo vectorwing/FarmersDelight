@@ -360,13 +360,18 @@ public class ModItems
 		BlockItem::new, ModBlocks.CABBAGE_CROP, basicItem());
 	public static final Supplier<BlockItem> TOMATO_SEEDS = registerItemNameBlockWithTab("tomato_seeds",
 		(block, properties) -> new BlockItem(block, properties)
-		{
-			@Override
-			public void registerBlocks(Map<Block, Item> blockToItemMap, Item item) {
-				super.registerBlocks(blockToItemMap, item);
+	{
+		@Override
+		public void registerBlocks(Map<Block, Item> blockToItemMap, Item item) {
+			super.registerBlocks(blockToItemMap, item);
+			if (ModBlocks.TOMATO_CROP.isBound()) {
 				blockToItemMap.put(ModBlocks.TOMATO_CROP.get(), item);
 			}
-		}, ModBlocks.BUDDING_TOMATO_CROP, basicItem());
+			if (ModBlocks.TOMATO_CROP_ON_ROPE.isBound()) {
+				blockToItemMap.put(ModBlocks.TOMATO_CROP_ON_ROPE.get(), item);
+			}
+		}
+	});
 	public static final Supplier<Item> ROTTEN_TOMATO = registerWithTab("rotten_tomato",
 		RottenTomatoItem::new, basicItem().stacksTo(16));
 
