@@ -288,17 +288,6 @@ public class ModItems
 				blockToItemMap.put(ModBlocks.TOMATO_CROP_ON_ROPE.get(), item);
 			}
 		}
-
-		@Override
-		public void removeFromBlockToItemMap(Map<Block, Item> blockToItemMap, Item itemIn) {
-			super.removeFromBlockToItemMap(blockToItemMap, itemIn);
-			if (ModBlocks.TOMATO_CROP.isBound()) {
-				blockToItemMap.remove(ModBlocks.TOMATO_CROP.get());
-			}
-			if (ModBlocks.TOMATO_CROP_ON_ROPE.isBound()) {
-				blockToItemMap.remove(ModBlocks.TOMATO_CROP_ON_ROPE.get());
-			}
-		}
 	});
 	public static final Supplier<Item> ROTTEN_TOMATO = registerWithTab("rotten_tomato",
 			() -> new RottenTomatoItem(new Item.Properties().stacksTo(16)));
