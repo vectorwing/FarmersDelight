@@ -76,8 +76,6 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		return tryToPlaceFoodItem(heldStack, state, level, pos, player, hand, hit);
 	}
 
-	// Even though Neo seems to have partially done what markUpdated does when needed where this method is called,
-	// it'd still be a safer approach to do it here.
 	@Override
 	@Nullable
 	public BlockState getToolModifiedState(BlockState state, UseOnContext context, ItemAbility itemAbility, boolean simulate) {

@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.IArmPoseTransformer;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import vectorwing.farmersdelight.common.item.SkilletItem;
 import vectorwing.farmersdelight.common.item.component.ItemStackWrapper;
 import vectorwing.farmersdelight.common.registry.ModDataComponents;
@@ -30,7 +31,6 @@ public class SkilletItemRenderer extends BlockEntityWithoutLevelRenderer
 
 	@Override
 	public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack poseStack, MultiBufferSource buffer, int packedLight, int packedOverlay) {
-		// render block
 		BlockItem item = ((BlockItem) stack.getItem());
 		BlockState state = item.getBlock().defaultBlockState();
 
@@ -90,12 +90,14 @@ public class SkilletItemRenderer extends BlockEntityWithoutLevelRenderer
 		float r = (i >> 16 & 0xFF) / 255.0F;
 		float g = (i >> 8 & 0xFF) / 255.0F;
 		float b = (i & 0xFF) / 255.0F;
+
 		blockRenderer.getModelRenderer().renderModel(pose.last(),
 			ItemRenderer.getFoilBuffer(buffer, ItemBlockRenderTypes.getRenderType(state, false), true, skilletStack.hasFoil()),
-			state, bakedModel, r, g, b, packedLight, packedOverlay);
+			state, bakedModel, r, g, b, packedLight, packedOverlay, ModelData.EMPTY, null);
 	}
 
-	public static class ArmPoseTransformer implements IArmPoseTransformer {
+	public static class ArmPoseTransformer implements IArmPoseTransformer
+	{
 		@Override
 		public void applyTransform(HumanoidModel<?> model, LivingEntity entity, HumanoidArm arm) {
 			ItemStack stack = entity.getUseItem();
