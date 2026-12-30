@@ -4,15 +4,21 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.crafting.ICustomIngredient;
 import net.neoforged.neoforge.common.crafting.IngredientType;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.registry.ModIngredientTypes;
 
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -21,9 +27,10 @@ import java.util.stream.Stream;
  */
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
+@EventBusSubscriber(modid = FarmersDelight.MODID)
 public class ItemAbilityIngredient implements ICustomIngredient
 {
-	protected static final Map<ItemAbility, Stream<ItemStack>> SHARED_CACHE = new IdentityHashMap<>();
+	protected static final Map<ItemAbility, List<ItemStack>> SHARED_CACHE = new IdentityHashMap<>();
 
 	public static final MapCodec<ItemAbilityIngredient> CODEC = RecordCodecBuilder.mapCodec(inst ->
 			inst.group(ItemAbility.CODEC.fieldOf("action").forGetter(ItemAbilityIngredient::getItemAbility)
@@ -49,7 +56,7 @@ public class ItemAbilityIngredient implements ICustomIngredient
 		return SHARED_CACHE.computeIfAbsent(this.itemAbility,
 			i -> BuiltInRegistries.ITEM.stream()
 					 .map(ItemStack::new)
-					 .filter(stack -> stack.canPerformAction(itemAbility)));
+					 .filter(stack -> stack.canPerformAction(i)).toList()).stream();
 	}
 
 	@Override
@@ -63,5 +70,13 @@ public class ItemAbilityIngredient implements ICustomIngredient
 
 	public IngredientType<?> getType() {
 		return ModIngredientTypes.ITEM_ABILITY_INGREDIENT.get();
+	}
+
+	// IItemExtension.canPerformAction should generally not change during reloading, but who knows.
+	@SubscribeEvent
+	public static void addReloadListener(AddReloadListenerEvent event) {
+		event.addListener((preparationBarrier, resourceManager, preparationsProfiler, reloadProfiler, backgroundExecutor, gameExecutor) ->
+			preparationBarrier.wait(Unit.INSTANCE).thenRunAsync(ItemAbilityIngredient::clearCache, gameExecutor)
+		);
 	}
 }
