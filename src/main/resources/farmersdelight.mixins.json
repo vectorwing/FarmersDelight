@@ -3,25 +3,31 @@
   "package": "vectorwing.farmersdelight.common.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "datafix.ItemStackComponentizationFixMixin",
-    "datafix.V1460Mixin",
-    "datafix.V3818_3Mixin",
     "CampfireBaleMixin",
     "CuttingBoardDispenserMixin",
     "KeepRichSoilGiantTreeMixin",
     "KeepRichSoilTreeMixin",
     "KeepRichSoilUntrampledMixin",
+    "NodeEvaluatorMixin",
     "NourishmentAlwaysEatMixin",
     "PlacePumpkinPieMixin",
     "RopeFenceConnectionMixin",
-    "VillagersTargetRichSoilMixin"
+    "ThrownPotionMixin",
+    "VillagersTargetRichSoilMixin",
+    "datafix.ItemStackComponentizationFixMixin",
+    "datafix.V1460Mixin",
+    "datafix.V3818_3Mixin"
   ],
   "client": [
     "CanvasSignEditScreenMixin",
-    "HideBlockBreakProgressMixin"
+    "HideBlockBreakProgressMixin",
+    "LevelRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
-  "minVersion": "0.8"
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  }
 }
