@@ -2,6 +2,10 @@
 
 ## 1.3.5
 
+### Additions
+- Block/item tags: 
+    - `farmersdelight:stoves` - The block tag is used for a few features similar to campfires;
+
 ### Updates
 - Rope Fences and Fence Gates are now tagged as `minecraft:fences` and `minecraft:fence_gates` respectively;
 - Added information recipes to EMI, based on the existing JEI ones (thanks, Cassian!);

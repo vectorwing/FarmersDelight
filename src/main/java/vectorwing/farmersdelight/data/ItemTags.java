@@ -206,6 +206,7 @@ public class ItemTags extends ItemTagsProvider
 			.add(ModItems.GREEN_HANGING_CANVAS_SIGN.get())
 			.add(ModItems.RED_HANGING_CANVAS_SIGN.get())
 			.add(ModItems.BLACK_HANGING_CANVAS_SIGN.get());
+		copy(ModTags.Blocks.STOVES, ModTags.Items.STOVES);
 		copy(ModTags.Blocks.CABINETS, ModTags.Items.CABINETS);
 		copy(ModTags.Blocks.CABINETS_WOODEN, ModTags.Items.CABINETS_WOODEN);
 
