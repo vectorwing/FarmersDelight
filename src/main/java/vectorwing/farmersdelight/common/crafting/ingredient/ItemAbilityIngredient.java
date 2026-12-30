@@ -42,10 +42,6 @@ public class ItemAbilityIngredient implements ICustomIngredient
 		this.itemAbility = itemAbility;
 	}
 
-	public static void clearCache() {
-		SHARED_CACHE.clear();
-	}
-
 	@Override
 	public boolean test(@Nullable ItemStack stack) {
 		return stack != null && stack.canPerformAction(itemAbility);
@@ -76,7 +72,7 @@ public class ItemAbilityIngredient implements ICustomIngredient
 	@SubscribeEvent
 	public static void addReloadListener(AddReloadListenerEvent event) {
 		event.addListener((preparationBarrier, resourceManager, preparationsProfiler, reloadProfiler, backgroundExecutor, gameExecutor) ->
-			preparationBarrier.wait(Unit.INSTANCE).thenRunAsync(ItemAbilityIngredient::clearCache, gameExecutor)
+			preparationBarrier.wait(Unit.INSTANCE).thenRunAsync(SHARED_CACHE::clear, gameExecutor)
 		);
 	}
 }
