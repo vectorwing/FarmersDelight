@@ -536,6 +536,13 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements MenuProv
 		}
 	}
 
+	@Override
+	public void removeComponentsFromTag(ValueOutput output) {
+		output.discard("CustomName");
+		output.discard("meal");
+		output.discard("container");
+	}
+
 	private ItemStacksResourceHandler createHandler() {
 		return new ItemStacksResourceHandler(INVENTORY_SIZE)
 		{
