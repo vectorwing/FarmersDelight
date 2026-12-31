@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.client.gui;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
@@ -12,12 +13,14 @@ import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
-import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class CookingPotRecipeBookComponent extends RecipeBookComponent
 {
-	protected static final WidgetSprites RECIPE_BOOK_BUTTONS = new WidgetSprites(
+	protected static final WidgetSprites FILTER_BUTTON_SPRITES = new WidgetSprites(
 			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_enabled"),
 			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_disabled"),
 			ResourceLocation.fromNamespaceAndPath(FarmersDelight.MODID, "recipe_book/cooking_pot_enabled_highlighted"),
@@ -25,15 +28,10 @@ public class CookingPotRecipeBookComponent extends RecipeBookComponent
 
 	@Override
 	protected void initFilterButtonTextures() {
-		this.filterButton.initTextureValues(RECIPE_BOOK_BUTTONS);
-	}
-
-	public void hide() {
-		this.setVisible(false);
+		this.filterButton.initTextureValues(FILTER_BUTTON_SPRITES);
 	}
 
 	@Override
-	@Nonnull
 	protected Component getRecipeFilterName() {
 		return TextUtils.container("recipe_book.cookable");
 	}
