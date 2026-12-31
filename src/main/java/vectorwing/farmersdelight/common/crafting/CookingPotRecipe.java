@@ -193,27 +193,18 @@ public class CookingPotRecipe implements Recipe<RecipeInput>
 		private static CookingPotRecipe fromNetwork(RegistryFriendlyByteBuf buffer) {
 			String group = buffer.readUtf();
 			CookingPotRecipeBookTab tab = CookingPotRecipeBookTab.findByName(buffer.readUtf());
-			int i = buffer.readVarInt();
-			NonNullList<Ingredient> inputItems = NonNullList.withSize(i, Ingredient.of());
-
-			inputItems.replaceAll(ignored -> Ingredient.CONTENTS_STREAM_CODEC.decode(buffer));
-
+			List<Ingredient> inputItems = Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()).decode(buffer);
 			ItemStackTemplate output = ItemStackTemplate.STREAM_CODEC.decode(buffer);
 			Optional<ItemStackTemplate> container = ByteBufCodecs.optional(ItemStackTemplate.STREAM_CODEC).decode(buffer);
 			float experience = buffer.readFloat();
 			int cookTime = buffer.readVarInt();
-			return new CookingPotRecipe(group, tab, inputItems, output, container, experience, cookTime);
+			return new CookingPotRecipe(group, tab, NonNullList.copyOf(inputItems), output, container, experience, cookTime);
 		}
 
 		private static void toNetwork(RegistryFriendlyByteBuf buffer, CookingPotRecipe recipe) {
 			buffer.writeUtf(recipe.group);
 			buffer.writeUtf(recipe.tab != null ? recipe.tab.toString() : "");
-			buffer.writeVarInt(recipe.inputItems.size());
-
-			for (Ingredient ingredient : recipe.inputItems) {
-				Ingredient.CONTENTS_STREAM_CODEC.encode(buffer, ingredient);
-			}
-
+			Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()).encode(buffer, recipe.inputItems);
 			ItemStackTemplate.STREAM_CODEC.encode(buffer, recipe.output);
 			ByteBufCodecs.optional(ItemStackTemplate.STREAM_CODEC).encode(buffer, Optional.ofNullable(recipe.container));
 			buffer.writeFloat(recipe.experience);
