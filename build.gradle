@@ -4,6 +4,7 @@ plugins {
     id 'idea'
     id 'maven-publish'
     id 'net.neoforged.moddev' version '1.0.0'
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
 }
 
 tasks.named('wrapper', Wrapper).configure {
@@ -128,6 +129,32 @@ dependencies {
     def ctDep = "com.blamejared.crafttweaker:CraftTweaker-neoforge-${crafttweaker_minecraft}:${crafttweaker_version}"
     compileOnly ctDep
     runtimeOnly ctDep
+}
+
+var changelogFile = rootProject.file("changelog-latest.md")
+var changelogText = changelogFile.exists() ? changelogFile.text : ""
+
+publishMods {
+    file = jar.archiveFile
+    changelog = changelogText
+    type = STABLE
+    displayName = "Farmer's Delight ${mod_version} - ${minecraft_version}"
+
+    modLoaders.add("neoforge")
+
+    curseforge {
+        accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+        projectId = curseforge_project_id
+        minecraftVersions.add(minecraft_version)
+        client = true
+        server = true
+    }
+
+    modrinth {
+        accessToken = providers.environmentVariable("MODRINTH_API_KEY")
+        projectId = modrinth_project_id
+        minecraftVersions.add(minecraft_version)
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {
