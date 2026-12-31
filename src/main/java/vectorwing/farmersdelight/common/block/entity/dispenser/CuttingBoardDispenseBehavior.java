@@ -7,7 +7,8 @@ import net.minecraft.world.item.Item;
 import javax.annotation.ParametersAreNonnullByDefault;
 
 /**
- * Deprecated, no more need to register the tools one by one, now uses {@link CuttingBoardDispenserHandler}.
+ * @deprecated No longer needed for tools for Cutting Board dispensing.
+ * @see CuttingBoardDispenserHandler
  */
 @Deprecated(forRemoval = true, since = "1.3.5")
 @MethodsReturnNonnullByDefault
