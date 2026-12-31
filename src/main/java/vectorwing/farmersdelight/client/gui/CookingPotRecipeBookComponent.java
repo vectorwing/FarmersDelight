@@ -53,4 +53,9 @@ public class CookingPotRecipeBookComponent extends RecipeBookComponent
 
 		this.placeRecipe(this.menu.getGridWidth(), this.menu.getGridHeight(), this.menu.getResultSlotIndex(), recipe, recipe.value().getIngredients().iterator(), 0);
 	}
+
+	@Deprecated(forRemoval = true)
+	public void hide() {
+		this.setVisible(false);
+	}
 }
