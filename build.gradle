@@ -15,16 +15,17 @@ group = 'vectorwing.farmersdelight' // http://maven.apache.org/guides/mini/guide
 
 repositories {
     maven {
-        // JEI
-        name = "Progwml6 maven"
-        url = "https://dvs1.progwml6.com/files/maven/"
+        // AppleSkin
+        url = "https://maven.ryanliptak.com/"
     }
     maven {
         // CraftTweaker
-        name = "BlameJared"
         url = "https://maven.blamejared.com"
     }
-    maven { url "https://maven.ryanliptak.com/" }
+    maven {
+        // JEI
+        url = "https://dvs1.progwml6.com/files/maven/"
+    }
     maven {
         // EMI
         url = "https://maven.terraformersmc.com/"
@@ -58,7 +59,7 @@ neoForge {
 
         server {
             server()
-//            programArgument '--nogui'
+            // programArgument '--nogui'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -108,26 +109,48 @@ sourceSets.main.resources {
 }
 
 configurations {
+    localRuntime {
+        canBeConsumed = false
+        canBeResolved = false
+    }
     runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    // JEI
-    compileOnly "mezz.jei:jei-${jei_minecraft}-common-api:${jei_version}"
-    compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge-api:${jei_version}"
-//    localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
-
-    // EMI
-    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
-    runtimeOnly "dev.emi:emi-neoforge:${emi_version}"
 
     // AppleSkin
     compileOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}:api"
     runtimeOnly "squeek.appleskin:appleskin-neoforge:${appleskin_version}"
 
+    // CraftTweaker
     def ctDep = "com.blamejared.crafttweaker:CraftTweaker-neoforge-${crafttweaker_minecraft}:${crafttweaker_version}"
     compileOnly ctDep
     runtimeOnly ctDep
+
+    // JEI
+    compileOnly "mezz.jei:jei-${jei_minecraft}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${jei_minecraft}-neoforge-api:${jei_version}"
+
+    // EMI
+    compileOnly "dev.emi:emi-neoforge:${emi_version}:api"
+
+    // Testing recipe viewer, they're still compiled against anyways regardless of the choice here
+    switch (recipe_viewer.toLowerCase(Locale.ROOT)) {
+        case "jei": {
+            localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
+        }; break
+        case "emi": {
+            localRuntime "dev.emi:emi-neoforge:${emi_version}"
+        }; break
+        case "combined": {
+            localRuntime "mezz.jei:jei-${jei_minecraft}-neoforge:${jei_version}"
+            localRuntime "dev.emi:emi-neoforge:${emi_version}"
+        }; break
+        case "disabled": break
+        default: {
+            println("Unknown recipe viewer specified: ${recipe_viewer}. Must be JEI, EMI, combined or disabled.")
+        }
+    }
 }
 
 tasks.withType(ProcessResources).configureEach {
@@ -177,6 +200,6 @@ idea {
 
 ////////////////
 
-//compileJava {
+// compileJava {
 //    options.compilerArgs << "-Acrafttweaker.processor.document.output_directory=${file('docsOut')}"
-//}
+// }
