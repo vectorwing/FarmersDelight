@@ -72,7 +72,7 @@ public class BoundedVertexConsumer implements VertexConsumer {
 
 	@Override
 	public VertexConsumer setNormal(float normalX, float normalY, float normalZ) {
-		wrapped.addVertex(normalX, normalY, normalZ);
+		wrapped.setNormal(normalX, normalY, normalZ);
 		return this;
 	}
 }
