@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.client.gui;
 
+import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
@@ -12,9 +13,11 @@ import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.utility.TextUtils;
 
-import javax.annotation.Nonnull;
+import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.List;
 
+@ParametersAreNonnullByDefault
+@MethodsReturnNonnullByDefault
 public class CookingPotRecipeBookComponent extends RecipeBookComponent
 {
 	protected static final WidgetSprites RECIPE_BOOK_BUTTONS = new WidgetSprites(
@@ -28,12 +31,7 @@ public class CookingPotRecipeBookComponent extends RecipeBookComponent
 		this.filterButton.initTextureValues(RECIPE_BOOK_BUTTONS);
 	}
 
-	public void hide() {
-		this.setVisible(false);
-	}
-
 	@Override
-	@Nonnull
 	protected Component getRecipeFilterName() {
 		return TextUtils.container("recipe_book.cookable");
 	}
@@ -54,5 +52,9 @@ public class CookingPotRecipeBookComponent extends RecipeBookComponent
 		}
 
 		this.placeRecipe(this.menu.getGridWidth(), this.menu.getGridHeight(), this.menu.getResultSlotIndex(), recipe, recipe.value().getIngredients().iterator(), 0);
+	}
+
+	public void hide() {
+		this.setVisible(false);
 	}
 }
