@@ -142,8 +142,6 @@ publishMods {
 
     modLoaders.add("neoforge")
 
-    dryRun = true
-
     curseforge {
         accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
         projectId = curseforge_project_id
