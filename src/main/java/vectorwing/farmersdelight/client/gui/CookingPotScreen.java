@@ -52,6 +52,9 @@ public class CookingPotScreen extends AbstractContainerScreen<CookingPotMenu> im
 				this.leftPos = this.recipeBookComponent.updateScreenPosition(this.width, this.imageWidth);
 				button.setPosition(this.leftPos + 5, this.height / 2 - 49);
 			}));
+		} else {
+			this.recipeBookComponent.setVisible(false);
+			this.leftPos = (this.width - this.imageWidth) / 2;
 		}
 		this.addWidget(this.recipeBookComponent);
 		this.titleLabelX = 28;
