@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import vectorwing.farmersdelight.common.block.entity.dispenser.CuttingBoardDispenseBehavior;
+import vectorwing.farmersdelight.common.block.entity.dispenser.CuttingBoardDispenserHandler;
 
 @Mixin(DispenserBlock.class)
 public abstract class CuttingBoardDispenserMixin
@@ -24,6 +24,6 @@ public abstract class CuttingBoardDispenserMixin
 		cancellable = true)
 	public void fd$dispenseCuttingBoard(ServerLevel level, BlockState state, BlockPos pos, CallbackInfo ci,
 										@Local BlockSource source, @Local ItemStack stack) {
-		if (CuttingBoardDispenseBehavior.dispense(source, stack)) ci.cancel();
+		if (CuttingBoardDispenserHandler.dispense(source, stack)) ci.cancel();
 	}
 }
